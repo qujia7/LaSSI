@@ -213,11 +213,11 @@ class Parameters(object):
             invFisher = np.linalg.inv(self.fisher)
             std = np.sqrt(np.diag(invFisher))
             for iPar in IPar:
-               print self.names[iPar]+" = "+str(self.fiducial[iPar])+" +/- "+str(std[iPar])
+               print(self.names[iPar]+" = "+str(self.fiducial[iPar])+" +/- "+str(std[iPar]))
          # otherwise, just print the fiducial values
          except:
             for iPar in IPar:
-               print self.names[iPar]+" = "+str(self.fiducial[iPar])
+               print(self.names[iPar]+" = "+str(self.fiducial[iPar]))
          
       # if a path is provided, save to file
       else:
@@ -646,7 +646,7 @@ class PhotoZParams(Parameters):
 
    def __init__(self, nBins=2, dzFid=0., szFid=0.05, dzStd=0.002, szStd=0.003, outliers=0., outliersStd=0.05, derivStepSize=1.):
       self.nPar = 2 * nBins
-      if outliers<>0.:
+      if outliers!=0.:
          self.nPar += nBins*(nBins-1)
       self.outliers = outliers
 

@@ -14,7 +14,7 @@ class CMB(object):
    def __init__(self, beam=1., noise=1., nu1=143.e9, nu2=143.e9, lMin=30., lMaxT=3.e3, lMaxP=5.e3, fg=True, atm=False, name=None):
    
       # name
-      self.name = "cmb_beam"+str(round(beam, 3))+"_noise"+str(round(noise, 3))+ "_nu"+str(np.int(nu1/1.e9))+"_nu"+str(np.int(nu2/1.e9))+"_lmin"+str(np.int(lMin))+"_lmaxT"+str(int(lMaxT))+"_lmaxP"+str(int(lMaxP))
+      self.name = "cmb_beam"+str(round(beam, 3))+"_noise"+str(round(noise, 3))+ "_nu"+str(int(nu1/1.e9))+"_nu"+str(int(nu2/1.e9))+"_lmin"+str(int(lMin))+"_lmaxT"+str(int(lMaxT))+"_lmaxP"+str(int(lMaxP))
       if atm:
          self.name += "_atmnoise"
       if name is not None:
@@ -425,18 +425,19 @@ class CMB(object):
       data[:,0] = self.Nu.copy()
 
       # Intensity freq dpdces
-      data[:,1] = np.array(map(self.cmbMonopoleFreqDpdceInt, self.Nu))
-      data[:,2] = np.array(map(self.cmbFluctuationsFreqDpdceInt, self.Nu))
-      data[:,3] = np.array(map(self.kszFreqDpdceInt, self.Nu))
-      data[:,4] = np.array(map(self.tszFreqDpdceInt, self.Nu))
-      data[:,5] = np.array(map(self.cibPoissonFreqDpdceInt, self.Nu))
-      data[:,6] = np.array(map(self.cibClusteredFreqDpdceInt, self.Nu))
-      data[:,7] = np.array(map(self.radioPoissonFreqDpdceInt, self.Nu))
-      data[:,8] = np.array(map(self.galacticDustFreqDpdceInt, self.Nu))
+      data[:,1] = np.array(list(map(self.cmbMonopoleFreqDpdceInt, self.Nu)))
+      data[:,2] = np.array(list(map(self.cmbFluctuationsFreqDpdceInt, self.Nu)))
+      data[:,3] = np.array(list(map(self.kszFreqDpdceInt, self.Nu)))
+      data[:,4] = np.array(list(map(self.tszFreqDpdceInt, self.Nu)))
+      data[:,5] = np.array(list(map(self.cibPoissonFreqDpdceInt, self.Nu)))
+      data[:,6] = np.array(list(map(self.cibClusteredFreqDpdceInt, self.Nu)))
+      data[:,7] = np.array(list(map(self.radioPoissonFreqDpdceInt, self.Nu)))
+      data[:,8] = np.array(list(map(self.galacticDustFreqDpdceInt, self.Nu)))
+
 
       # Thermo temperature freq dpdces
       f = lambda nu: self.convertIntSITo(nu, kind="tempKcmb")
-      intToTemp = np.array(map(f, self.Nu))
+      intToTemp = np.array(list(map(f, self.Nu)))
       #
       data[:,9] = data[:,1] * intToTemp
       data[:,10] = data[:,2] * intToTemp
@@ -449,7 +450,7 @@ class CMB(object):
 
       # Rayleigh-Jeans temperature freq dpdces
       f = lambda nu: self.convertIntSITo(nu, kind="tempKrj")
-      intToTempRJ = np.array(map(f, self.Nu))
+      intToTempRJ = np.array(list(map(f, self.Nu)))
       #
       data[:,17] = data[:,1] * intToTempRJ
       data[:,18] = data[:,2] * intToTempRJ
@@ -681,11 +682,11 @@ class CMB(object):
       fwhm = None for current experiment beam
       fwhm = any other value in rad
       '''
-      print "- temperature fluctuations due to CMB:", self.rmsT(self.flensedTT), "muK"
+      print("- temperature fluctuations due to CMB:", self.rmsT(self.flensedTT), "muK")
       # detector noise would diverge, because it is a constant divided by the beam**2
-      print "- temperature fluctuations due to CIB:", self.rmsT(self.fCIB), "muK"
-      print "- temperature fluctuations due to tSZ:", self.rmsT(self.ftSZ), "muK"
-      print "- temperature fluctuations due to kSZ:", self.rmsT(self.fkSZ), "muK"
+      print("- temperature fluctuations due to CIB:", self.rmsT(self.fCIB), "muK")
+      print("- temperature fluctuations due to tSZ:", self.rmsT(self.ftSZ), "muK")
+      print("- temperature fluctuations due to kSZ:", self.rmsT(self.fkSZ), "muK")
       
       
    def fsigmaMatchedFilter(self, fprofile=None, ftotalTT=None, lMin=None, lMax=None):
@@ -722,17 +723,17 @@ class CMB(object):
       """
 
       L = np.linspace(10., 1.e4, 2001)
-      ClCmb = np.array(map(self.funlensedTT, L))
+      ClCmb = np.array(list(map(self.funlensedTT, L)))
 
       # no-wiggle power spectrum
       forUnlensedTTNoWiggle = UnivariateSpline(np.log(L), np.log(ClCmb), k=3, s=20., ext='const')
       funlensedTTNoWiggle = lambda l: np.exp(forUnlensedTTNoWiggle(np.log(l)))
-      ClCmbNoWiggle = np.array(map(funlensedTTNoWiggle, L))
+      ClCmbNoWiggle = np.array(list(map(funlensedTTNoWiggle, L)))
 
       # wiggle-only power spewctrum
       forUnlensedTTWiggleOnly = UnivariateSpline(np.log(L), ClCmb-ClCmbNoWiggle, k=3, s=0., ext='const')
       funlensedTTWiggleOnly = lambda l: forUnlensedTTWiggleOnly(np.log(l))
-      ClCmbWiggleOnly = np.array(map(funlensedTTWiggleOnly, L))
+      ClCmbWiggleOnly = np.array(list(map(funlensedTTWiggleOnly, L)))
 
       if test:
          
@@ -1036,10 +1037,10 @@ class CIBWuDore17(CMB):
    def plot(self):
       # check the interpolation
       L = np.logspace(np.log10(1.), np.log10(1.e5), 1001, 10.)
-      Cl_1h = np.array(map(self.fCIB_1h, L))
-      Cl_2h = np.array(map(self.fCIB_2h, L))
-      Cl_shot = np.array(map(self.fCIB_shot, L))
-      Cl = np.array(map(self.fCIB, L))
+      Cl_1h = np.array(list(map(self.fCIB_1h, L)))
+      Cl_2h = np.array(list(map(self.fCIB_2h, L)))
+      Cl_shot = np.array(list(map(self.fCIB_shot, L)))
+      Cl = np.array(list(map(self.fCIB, L)))
       
       # superimpose the data points to check
       nu1, nu2 = np.sort([self.nu1, self.nu2])

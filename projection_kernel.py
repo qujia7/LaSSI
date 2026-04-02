@@ -15,7 +15,7 @@ class Projection(object):
       #nA = 201
       nA = 1001
       A = np.linspace(self.aMin, self.aMax, nA)
-      F = np.array(map(self.fForInterp, A))
+      F = np.array(list(map(self.fForInterp, A)))
 
 #      print "nProc=", self.nProc
 #      tStart = time()
@@ -62,8 +62,8 @@ class Projection(object):
       Na = 1001
       A = np.linspace(self.aMin, self.aMax, Na)
       Z = 1./A - 1.
-      ComovDistToObs = np.array( map( self.U.bg.comoving_distance, Z ) )
-      W = np.array( map( lambda a: self.f(a), A ) )
+      ComovDistToObs = np.array( list(map( self.U.bg.comoving_distance, Z )) )
+      W = np.array( list(map( lambda a: self.f(a), A )) )
       
       H_A = self.U.hubble(1./A-1.) / 3.e5   # H/c in (h Mpc^-1)
       
@@ -236,7 +236,7 @@ class WeightLensSingle(Projection):
       Zme = np.linspace(0., 10., 1001)
       Ame = 1./(1.+Zme)
       fW = lambda a: self.f(a) * (3.e5/self.U.hubble(1./a-1.))
-      Wgal_me = np.array(map(fW, Ame))
+      Wgal_me = np.array(list(map(fW, Ame)))
       Wgal_me /= np.max(Wgal_me)
 
       fig=plt.figure(0)
@@ -363,7 +363,7 @@ class WeightLensHandEtAl13(Projection):
       Wgal_ref = Data[:, 1]
       # from my code
       fW = lambda a: self.f(a) * (3.e5/self.U.hubble(1./a-1.))
-      Wgal_me = np.array(map(fW, A))
+      Wgal_me = np.array(list(map(fW, A)))
       Wgal_me /= np.max(Wgal_me)
       
       fig=plt.figure(0)
@@ -386,7 +386,7 @@ class WeightLensHandEtAl13(Projection):
       Data = np.genfromtxt('./input/tests/HandEtAl13/HandEtAl13_fig2.txt')
       # my interpolation
       Z = np.linspace(0., 3., 1001)
-      Me = np.array(map(self.fdpdz, Z))
+      Me = np.array(list(map(self.fdpdz, Z)))
       
       fig=plt.figure(0)
       ax=plt.subplot(111)
@@ -449,10 +449,10 @@ class WeightLensDasEtAl13(Projection):
       Z = 1./A - 1.
    
       # source distribution
-      dPdz = np.array(map(self.fdpdz, Z))
+      dPdz = np.array(list(map(self.fdpdz, Z)))
       
       # lensing kernel
-      W = np.array( map( lambda a: self.f(a), A ) )
+      W = np.array( list(map( lambda a: self.f(a), A )) )
       H_A = self.U.hubble(1./a-1.) / 3.e5   # inverse hubble length: H/c in (h Mpc^-1)
       
       fig=plt.figure(-1)
@@ -549,10 +549,10 @@ class WeightLensCustom(Projection):
       Z = 1./A - 1.
    
       # source distribution
-      dPdz = np.array(map(self.fdpdz, Z))
+      dPdz = np.array(list(map(self.fdpdz, Z)))
       
       # lensing kernel
-      W = np.array( map( lambda a: self.f(a), A ) )
+      W = np.array( list(map( lambda a: self.f(a), A )) )
       H_A = self.U.hubble(1./A-1.) / 3.e5   # inverse hubble length: H/c in (h Mpc^-1)
       
       fig=plt.figure(-1)
@@ -624,7 +624,7 @@ class WeightLensCustomFast(Projection):
       #
       integrand = 1.5 * (100./3.e5)**2 * self.U.bg.Omega0_m
       integrand *= d_L/a * d_LS / d_S
-      integrand *= np.array(map(self.fdpdz, zSource))[None,:]
+      integrand *= np.array(list(map(self.fdpdz, zSource)))[None,:]
       integrand /= aaSource**2
       integrand *= zzSource>zz
       # compute integral 
@@ -644,7 +644,7 @@ class WeightLensCustomFast(Projection):
 #      #
 #      integrand = 1.5 * (100./3.e5)**2 * self.U.bg.Omega0_m
 #      integrand *= d_L/a * d_LS / d_S
-#      integrand *= np.array(map(self.fdpdz, zSource))[None,:]
+#      integrand *= np.array(list(map(self.fdpdz, zSource)))[None,:]
 #      integrand /= aSource[None,:]**2
 #      integrand *= zSource[None,:]>z[:,None]
 #      integrand = integrand[:,:-1] * (aSource[1:] - aSource[:-1])
@@ -672,7 +672,7 @@ class WeightLensCustomFast(Projection):
 #      integrand = 1.5 * (100./3.e5)**2 * self.U.bg.Omega0_m
 #      integrand *= d_L/a * d_LS / d_S
 #
-#      integrand *= np.array(map(self.fdpdz, zSource))[None,:]
+#      integrand *= np.array(list(map(self.fdpdz, zSource)))[None,:]
 #      integrand /= aSource[None,:]**2
 #
 #      integrand *= zSource[None,:]>z[:,None]
@@ -743,10 +743,10 @@ class WeightLensCIBSchmidt15(Projection):
       Z = 1./A - 1.
       
       # source distribution
-      dPdz = np.array(map(self.fdpdz, Z))
+      dPdz = np.array(list(map(self.fdpdz, Z)))
       
       # lensing kernel
-      W = np.array( map( lambda a: self.f(a), A ) )
+      W = np.array( list(map( lambda a: self.f(a), A )) )
       H_A = self.U.hubble(1./a-1.) / 3.e5   # inverse hubble length: H/c in (h Mpc^-1)
       
       fig=plt.figure(-1)
@@ -821,10 +821,10 @@ class WeightLensCIBPullen17(Projection):
       Z = 1./A - 1.
       
       # source distribution
-      dPdz = np.array(map(self.fdpdz, Z))
+      dPdz = np.array(list(map(self.fdpdz, Z)))
       
       # lensing kernel
-      W = np.array( map( lambda a: self.f(a), A ) )
+      W = np.array( list(map( lambda a: self.f(a), A )) )
       H_A = self.U.hubble(1./a-1.) / 3.e5   # inverse hubble length: H/c in (h Mpc^-1)
       
       fig=plt.figure(-1)
@@ -905,7 +905,7 @@ class WeightTracer(Projection):
 
    def plotDndz(self):
       Z = np.linspace(1./self.aMax-1., 1./self.aMin-1., 1001)
-      Dndz = np.array(map(self.dndz, Z))
+      Dndz = np.array(list(map(self.dndz, Z)))
       # normalize such that int dz dn/dz = ngal in arcmin^-2
       Dndz /= (180.*60. / np.pi)**2
 
@@ -924,7 +924,7 @@ class WeightTracer(Projection):
       '''Splits the dn/dz into nBins bins,
       with equal number of objects.
       '''
-      nBins = np.int(nBins)
+      nBins = int(nBins)
       
       def cumulZDist(zMax):
          f = lambda z: self.dndz(z) / self.ngal
@@ -1285,8 +1285,8 @@ class WeightCIBPenin12(Projection):
 
       # convert flux number counts to gal/Jy/(Mpc/h)^3
       # dNdSnudV in gal/Jy/(Mpc/h)^3
-      Chi = np.array(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A))
-      Hubble = np.array(map(lambda a: self.U.hubble(1./a-1.), self.A))
+      Chi = np.array(list(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A)))
+      Hubble = np.array(list(map(lambda a: self.U.hubble(1./a-1.), self.A)))
       dV_dzdOmega = Chi**2 * (3.e5/Hubble)
       self.dNdSnudV = self.dNdSnudzdOmega / dV_dzdOmega[:,np.newaxis]
       
@@ -1370,7 +1370,7 @@ class WeightCIBPenin12(Projection):
       their j_nu = my j_nu * chi^2 / a
       without the factor of a, this would be the relevant projection kernel for CIB
       """
-      Chi = np.array(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A))
+      Chi = np.array(list(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A)))
       
       fig=plt.figure(0)
       ax=fig.add_subplot(111)
@@ -1423,7 +1423,7 @@ class WeightCIBPenin12(Projection):
       ax.legend(loc=3)
       ax.set_xscale('log', nonposx='clip')
       ax.set_yscale('log', nonposy='clip')
-      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(np.int(self.nu/1.e9))+'GHz, [Jy]')
+      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(int(self.nu/1.e9))+'GHz, [Jy]')
       ax.set_ylabel(r'$dN/d\text{ln}S_{\nu}/dV$ [gal/(Mpc/h)$^3$]')
       #
       #fig.savefig("./figures/cib_penin12/bethermin12_dNdlnSnudV.pdf", bbox_inches='tight')
@@ -1440,7 +1440,7 @@ class WeightCIBPenin12(Projection):
       ax.legend(loc=3)
       ax.set_xscale('log', nonposx='clip')
       ax.set_yscale('log', nonposy='clip')
-      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(np.int(self.nu/1.e9))+'GHz, [Jy]')
+      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(int(self.nu/1.e9))+'GHz, [Jy]')
       ax.set_ylabel(r'$\frac{dP^\text{shot}}{d\text{ln}S_{\nu}} = S_{\nu}^2 \; dN/d\text{ln}S_{\nu}/dV$ [gal/(Mpc/h)$^3$]')
       #
       #fig.savefig("./figures/cib_penin12/bethermin12_Snu2dNdlnSnudV.pdf", bbox_inches='tight')
@@ -1457,7 +1457,7 @@ class WeightCIBPenin12(Projection):
       ax.legend(loc=3)
       ax.set_xscale('log', nonposx='clip')
       ax.set_yscale('log', nonposy='clip')
-      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(np.int(self.nu/1.e9))+'GHz, [Jy]')
+      ax.set_xlabel(r'$S_\nu$ at $\nu=$'+str(int(self.nu/1.e9))+'GHz, [Jy]')
       ax.set_ylabel(r'$\frac{d\mathcal{T}^\text{shot}}{d\text{ln}S_{\nu}} = S_{\nu}^4 \; dN/d\text{ln}S_{\nu}/dV$ [gal/(Mpc/h)$^3$]')
       #
       #fig.savefig("./figures/cib_penin12/bethermin12_Snu4dNdlnSnudV.pdf", bbox_inches='tight')
@@ -1466,12 +1466,12 @@ class WeightCIBPenin12(Projection):
 
 
    def plotJnu1(self):
-      Chi = np.array(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A))
+      Chi = np.array(list(map(lambda a: self.U.bg.comoving_distance(1./a-1., 1.), self.A)))
       # inverse hubble length: H/c in (h Mpc^-1)
       # used to convert the kernel from chi to z
       H = self.U.hubble(1./self.A-1.) / 3.e5
       # projection kernel
-      W = np.array(map(self.f, self.A))
+      W = np.array(list(map(self.f, self.A)))
       # factor to keep jnu in the plot
       factorJNu1 = 2.*self.JNu1[np.argmin(np.abs(self.Z-2.))]
 

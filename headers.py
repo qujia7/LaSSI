@@ -30,7 +30,7 @@ from pathos.multiprocessing import ProcessingPool as Pool
 import vegas   # for Monte Carlo integration, for CMB lens reconstruction
 #import gvar as gv
 from astropy.io import fits   # for saving/reeading maps
-import colormaps as cmaps  # for viridis and plasma colormaps
+# colormaps (viridis, plasma, etc.) are built into modern matplotlib
 
 # to save wav files
 from scipy.io import wavfile
@@ -58,7 +58,7 @@ from matplotlib import rc
 rc('font',**{'size':'22','family':'serif','serif':['CMU serif']})
 rc('mathtext', **{'fontset':'cm'})
 rc('text', usetex=True)
-rc('text.latex', preamble='\usepackage{amsmath}, \usepackage{amssymb}')
+rc('text.latex', preamble=r'\usepackage{amsmath}, \usepackage{amssymb}')
 #rc('font', size=20)
 rc('legend',**{'fontsize':'18'})
 
@@ -99,6 +99,7 @@ def darkerLighter(color, amount=0.):
 ##################################################################################
 
 import utils
+from importlib import reload
 reload(utils)
 from utils import *
 

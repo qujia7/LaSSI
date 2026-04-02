@@ -68,7 +68,7 @@ def intExpForm(input, round=None):
    clean scientific notation for file names
    removes trailing decimal point if not needed
    """
-   a = '%e' % np.float(input)
+   a = '%e' % float(input)
    # mantissa: remove trailing zeros
    mantissa = a.split('e')[0].rstrip('0')
    # round if desired
@@ -79,8 +79,8 @@ def intExpForm(input, round=None):
    # then remove dot if no decimal digits
    mantissa = mantissa.rstrip('0').rstrip('.')
    # exponent: remove + sign if there, and leading zeros
-   exponent = np.int(a.split('e')[1])
-   exponent = np.str(exponent)
+   exponent = int(a.split('e')[1])
+   exponent = str(exponent)
    if exponent=='0':
       return mantissa
    else:
@@ -92,7 +92,7 @@ def floatExpForm(input, round=None):
    """same as intExpForm, except always leaves the decimal point
    round: number of digits to keep after the dot
    """
-   a = '%e' % np.float(input)
+   a = '%e' % float(input)
    # mantissa: remove trailing zeros
    mantissa = a.split('e')[0].rstrip('0')
    # round if desired
@@ -100,8 +100,8 @@ def floatExpForm(input, round=None):
       intPart, decPart = mantissa.split('.')
       mantissa = intPart + '.' + decPart[:round]
    # exponent: remove + sign if there, and leading zeros
-   exponent = np.int(a.split('e')[1])
-   exponent = np.str(exponent)
+   exponent = int(a.split('e')[1])
+   exponent = str(exponent)
    if exponent=='0':
       return mantissa
    else:
@@ -189,7 +189,7 @@ def extractMaskedMat(cov, mask=None, I=None):
       cov = cov[J]
    if mask is not None:
       # nb of unmasked rows
-      nNew = np.int(np.sum(1 - mask))
+      nNew = int(np.sum(1 - mask))
       # mask cov matrix
       mask = np.diag(mask)
       cov = ma.masked_array(cov, mask=mask)
@@ -222,7 +222,7 @@ def splitBins(x, nBins):
    such that there is an equal number of elements of x
    in each bin.
    '''
-   nBins = np.int(nBins)
+   nBins = int(nBins)
    # sort the x values
    xSorted = np.sort(x)
    # corresponding probability
