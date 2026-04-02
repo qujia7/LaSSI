@@ -1,3 +1,4 @@
+from importlib import reload
 import universe
 reload(universe)
 from universe import *
@@ -47,17 +48,17 @@ class FisherLsst(object):
       self.nKK = 1
       self.nKG = self.nG
       self.nKS = self.nS
-      self.nGG = self.nG * (self.nG+1) / 2   # not just gg from same z-bin
+      self.nGG = self.nG * (self.nG+1) // 2   # not just gg from same z-bin
       self.nGS = self.nG * self.nS # not just higher z s than g
-      self.nSS = self.nS * (self.nS+1) / 2
+      self.nSS = self.nS * (self.nS+1) // 2
       #
       self.n2pt = self.nKK + self.nKG + self.nKS + self.nGG + self.nGS + self.nSS
-      print "Tomographic bins: "+str(self.nBins)
-      print "2-pt functions: "+str(self.n2pt)
+      print("Tomographic bins: "+str(self.nBins))
+      print("2-pt functions: "+str(self.n2pt))
       
       # size of data vector
       self.nData = self.n2pt * self.nL
-      print "Data vector has "+str(self.nData)+" elements"
+      print("Data vector has "+str(self.nData)+" elements")
 
       # include known magnification bias or not
       self.magBias = magBias
@@ -77,7 +78,7 @@ class FisherLsst(object):
          self.name += "_magbias"
 #      if fullCross:
 #         self.name += "_fullcross"
-      if photoZPar.outliers<>0.:
+      if photoZPar.outliers!=0.:
          self.name += "_outliers"+str(photoZPar.outliers)
       else:
          self.name += "_gphotoz"
@@ -85,7 +86,7 @@ class FisherLsst(object):
          self.name += "_"+name
       if photoZSPar is not None:
          self.name += "_diffGS"
-      print "Ouput file name:", self.name
+      print("Ouput file name:", self.name)
       
       # create folders for output, if needed
       if not os.path.exists("./output"):
@@ -104,7 +105,7 @@ class FisherLsst(object):
       self.figurePath = "./figures/"+self.name
       if not os.path.exists(self.figurePath):
          os.makedirs(self.figurePath)
-      print "Figures folder:", self.figurePath
+      print("Figures folder:", self.figurePath)
 
 
 
@@ -128,26 +129,26 @@ class FisherLsst(object):
       # all parameters
       self.fullPar = self.cosmoPar.copy()
       self.fullPar.addParams(self.nuisancePar)
-      print "Params: "+str(self.fullPar.nPar)+" total = "+str(self.cosmoPar.nPar)+" cosmo + "+str(self.nuisancePar.nPar)+" nuisance"
+      print("Params: "+str(self.fullPar.nPar)+" total = "+str(self.cosmoPar.nPar)+" cosmo + "+str(self.nuisancePar.nPar)+" nuisance")
 
       ##################################################################################
       # Fiducial data vector and covariance
       
       tStartFisher = time()
       
-      print "Run CLASS",
+      print("Run CLASS", end="")
       tStart = time()
       self.u = Universe(self.cosmoPar.paramsClassy)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
 
-      print "Tracer and shear bins",
+      print("Tracer and shear bins", end="")
       tStart = time()
       self.w_k, self.w_g, self.w_s, self.zBounds = self.generateTomoBins(self.u, self.nuisancePar.fiducial)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
       
-      print "Masks to select specific ells or 2-point functions",
+      print("Masks to select specific ells or 2-point functions", end="")
       tStart = time()
       # 0 for data to keep, 1 for data to discard
       self.lMaxMask = self.generatelMaxMask(kMaxG=0.3)
@@ -157,40 +158,40 @@ class FisherLsst(object):
       self.gOnlyMask = self.generateGOnlyMask()
       self.sOnlyMask = self.generateSOnlyMask()
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
       
-      print "Power spectra",
+      print("Power spectra", end="")
       tStart = time()
       self.p_kk, self.p_kg, self.p_ks, self.p_gg, self.p_gs, self.p_ss, self.p_kk_shot, self.p_gg_shot, self.p_ss_shot = self.generatePowerSpectra(self.u, self.w_k, self.w_g, self.w_s, save=self.save)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
 
-      print "Data vector",
+      print("Data vector", end="")
       tStart = time()
       self.dataVector, self.shotNoiseVector = self.generateDataVector(self.p_kk, self.p_kg, self.p_ks, self.p_gg, self.p_gs, self.p_ss, self.p_kk_shot, self.p_gg_shot, self.p_ss_shot)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
 
-      print "Covariance matrix",
+      print("Covariance matrix", end="")
       tStart = time()
 #      self.covMat, self.invCov = self.generateCov(self.p_kk, self.p_kg, self.p_ks, self.p_gg, self.p_gs, self.p_ss, self.p_kk_shot, self.p_gg_shot, self.p_ss_shot, save=self.save)
       self.covMat = self.generateCov(self.p_kk, self.p_kg, self.p_ks, self.p_gg, self.p_gs, self.p_ss, self.p_kk_shot, self.p_gg_shot, self.p_ss_shot, save=self.save)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
       
-      print "Derivatives of the data vector"
+      print("Derivatives of the data vector")
       if self.save:
          self.saveDerivativeDataVector()
       self.loadDerivativeDataVector()
       
-      print "Fisher matrices",
+      print("Fisher matrices", end="")
       tStart = time()
       self.generateAllFisher(save=self.save)
       tStop = time()
-      print "("+str(np.round(tStop-tStart,1))+" sec)"
+      print("("+str(np.round(tStop-tStart,1))+" sec)")
 
       tStopFisher = time()
-      print "Full calculation took "+str(np.round((tStopFisher-tStartFisher)/60.,1))+" min"
+      print("Full calculation took "+str(np.round((tStopFisher-tStartFisher)/60.,1))+" min")
 
    
    ##################################################################################
@@ -297,7 +298,7 @@ class FisherLsst(object):
       # gg
       for iBin1 in range(self.nBins):
          for iBin2 in range(iBin1, self.nBins):
-            if (iBin2<>iBin1):
+            if (iBin2!=iBin1):
                noNullMask[iData*self.nL:(iData+1)*self.nL] = 1
             iData += 1
       # gs
@@ -390,7 +391,7 @@ class FisherLsst(object):
       # split it into bins
       zBounds = w_glsst.splitBins(self.nBins)
       if test:
-         print "Redshift bounds for the bins:", zBounds
+         print("Redshift bounds for the bins:", zBounds)
       # every tomo bin spans the whole redshift range
       zMin = 1./w_glsst.aMax-1.  #max(zMinP - 5.*sz, 1./w_glsst.aMax-1.)   # 1./w_glsst.aMax-1.
       zMax = 1./w_glsst.aMin-1.  #min(zMaxP + 5.*sz, 1./w_glsst.aMin-1.)   # 1./w_glsst.aMin-1.
@@ -418,7 +419,7 @@ class FisherLsst(object):
       # sharp bins in zp
       integrand = np.exp(-0.5*(zz-zzp-ddz)**2/ssz**2) / np.sqrt(2.*np.pi*ssz**2)
       if test:
-         print integrand.shape
+         print(integrand.shape)
       integrand *= (zBounds[:-1,None,None]<zzp) * (zzp<zBounds[1:,None,None])
       integrand *= w_glsst.dndz(zzp)
       
@@ -441,7 +442,7 @@ class FisherLsst(object):
          dndzG[iBin] = interp1d(z, result[iBin,:], kind='linear', bounds_error=False, fill_value=0.)
       tStop = time()
       if test:
-         print "-- getting dn/dz took", tStop-tStart, "sec"
+         print("-- getting dn/dz took", tStop-tStart, "sec")
 
 
       dndz_t = {}
@@ -452,7 +453,7 @@ class FisherLsst(object):
       elif len(photoZPar)==self.nBins*(self.nBins+1):
          dndz_t = lambda iBin, z: np.sum([cij[iBin, j] * dndzG[j](z) for j in range(self.nBins)], axis=0)
       else:
-         print "Error: PhotoZPar does not have the right size"
+         print("Error: PhotoZPar does not have the right size")
 
       if test:
          fig=plt.figure(0)
@@ -482,7 +483,7 @@ class FisherLsst(object):
       w_k = WeightLensSingle(u, z_source=1100., name="cmblens")
       tStop = time()
       if test:
-         print "CMB lensing kernel took", tStop-tStart, "sec"
+         print("CMB lensing kernel took", tStop-tStart, "sec")
 
       # split the nuisance parameters
       galaxyBiasPar = nuisancePar[:self.galaxyBiasPar.nPar]
@@ -552,7 +553,7 @@ class FisherLsst(object):
                                       nProc=self.nProc)
          tStop = time()
          if test:
-            print "-- shear bin took", tStop-tStart, "sec"
+            print("-- shear bin took", tStop-tStart, "sec")
 
          # Clustering bin
          w_g[iBin] = WeightTracerCustom(u,
@@ -563,8 +564,8 @@ class FisherLsst(object):
                                         name='g'+str(iBin))
          tStop = time()
          if test:
-            print "-- clustering bin "+str(iBin)+" took", tStop-tStart, "sec"
-            print "mean z = "+str(w_g[iBin].zMean())
+            print("-- clustering bin "+str(iBin)+" took", tStop-tStart, "sec")
+            print("mean z = "+str(w_g[iBin].zMean()))
 
          # add magnification bias, if requested
          if self.magBias:
@@ -820,7 +821,7 @@ class FisherLsst(object):
       integrand = 3.e5/( u.hubble(z) * a**2 )
       fp3d = np.vectorize(u.fPinterp)
       f = lambda l: fp3d((l + 0.5)/chi, z)
-      integrand = integrand[None,:] * np.array(map(f, self.L))
+      integrand = integrand[None,:] * np.array(list(map(f, self.L)))
       #integrand *= fp3d((self.L[:,None] + 0.5)/chi[None,:], z[None,:]+0.*self.L[:,None])
       #
       # specific for each power spectrum
@@ -939,7 +940,7 @@ class FisherLsst(object):
 #      integrand = 3.e5/( u.hubble(z) * a**2 )
 #      fp3d = np.vectorize(u.fPinterp)
 #      f = lambda l: fp3d((l + 0.5)/chi, z)
-#      integrand = integrand[None,:] * np.array(map(f, self.L))
+#      integrand = integrand[None,:] * np.array(list(map(f, self.L)))
 #      #integrand *= fp3d((self.L[:,None] + 0.5)/chi[None,:], z[None,:]+0.*self.L[:,None])
 #   
 #      # kk
@@ -1155,7 +1156,7 @@ class FisherLsst(object):
       # i1, i2 \in [0, n2pt]
    
       if not save:
-         print "read cov"
+         print("read cov")
          path = './output/cov/'+self.name+'_cov.npy'
          covMat = np.load(path)
 #         print "read inv cov"
@@ -1500,7 +1501,7 @@ class FisherLsst(object):
 
          # save the cov matrix
          path = './output/cov/'+self.name+'_cov.npy'
-         print "Save cov mat to:", path
+         print("Save cov mat to:", path)
          np.save(path, covMat)
 
          # save the inverse cov matrix
@@ -2177,7 +2178,7 @@ class FisherLsst(object):
       
       
       def derivativeWrtCosmoPar(iPar):
-         print "Derivative wrt "+self.cosmoPar.names[iPar],
+         print("Derivative wrt "+self.cosmoPar.names[iPar], end="")
          tStart = time()
          # high
          name = self.name+self.cosmoPar.names[iPar]+"high"
@@ -2209,12 +2210,12 @@ class FisherLsst(object):
 
          # check that all went well
          if not all(np.isfinite(derivative[iPar,:])):
-            print "########"
-            print "problem with "+self.cosmoPar.names[iPar]
-            print "high value = "+str(self.cosmoPar.high[iPar])
-            print "low value = "+str(self.cosmoPar.fiducial[iPar])
+            print("########")
+            print("problem with "+self.cosmoPar.names[iPar])
+            print("high value = "+str(self.cosmoPar.high[iPar]))
+            print("low value = "+str(self.cosmoPar.fiducial[iPar]))
          tStop = time()
-         print "("+str(np.round(tStop-tStart,1))+" sec)"
+         print("("+str(np.round(tStop-tStart,1))+" sec)")
          
          return result
       
@@ -2222,13 +2223,13 @@ class FisherLsst(object):
 #      with sharedmem.MapReduce(np=self.nProc) as pool:
 #         result = pool.map(derivativeWrtCosmoPar, range(self.cosmoPar.nPar))
 #         derivative[:self.cosmoPar.nPar,:] = result.copy()
-      derivative[:self.cosmoPar.nPar,:] = np.array(map(derivativeWrtCosmoPar, range(self.cosmoPar.nPar)))
+      derivative[:self.cosmoPar.nPar,:] = np.array(list(map(derivativeWrtCosmoPar, range(self.cosmoPar.nPar))))
       
       
       
       # Nuisance parameters
       def derivativeWrtNuisancePar(iPar):
-         print "Derivative wrt "+self.nuisancePar.names[iPar],
+         print("Derivative wrt "+self.nuisancePar.names[iPar], end="")
          tStart = time()
          params = self.nuisancePar.fiducial.copy()
          # high
@@ -2249,13 +2250,13 @@ class FisherLsst(object):
 #         derivative[self.cosmoPar.nPar+iPar,:] = (dataVectorHigh-self.dataVector) / (self.nuisancePar.high[iPar]-self.nuisancePar.fiducial[iPar])
          # check that all went well
          if not all(np.isfinite(derivative[self.cosmoPar.nPar+iPar,:])):
-            print "########"
-            print "problem with "+self.nuisancePar.names[iPar]
-            print "high value = "+str(self.nuisancePar.high[iPar])
-            print "low value = "+str(self.nuisancePar.fiducial[iPar])
+            print("########")
+            print("problem with "+self.nuisancePar.names[iPar])
+            print("high value = "+str(self.nuisancePar.high[iPar]))
+            print("low value = "+str(self.nuisancePar.fiducial[iPar]))
          
          tStop = time()
-         print "("+str(np.round(tStop-tStart,1))+" sec)"
+         print("("+str(np.round(tStop-tStart,1))+" sec)")
 
          return result
 
@@ -2263,7 +2264,7 @@ class FisherLsst(object):
 #      with sharedmem.MapReduce(np=self.nProc) as pool:
 #         result = pool.map(derivativeWrtCosmoPar, range(self.nuisancePar.nPar))
 #         derivative[:self.nuisancePar.nPar,:] = result.copy()
-      derivative[self.cosmoPar.nPar:self.cosmoPar.nPar+self.nuisancePar.nPar,:] = np.array(map(derivativeWrtNuisancePar, range(self.nuisancePar.nPar)))
+      derivative[self.cosmoPar.nPar:self.cosmoPar.nPar+self.nuisancePar.nPar,:] = np.array(list(map(derivativeWrtNuisancePar, range(self.nuisancePar.nPar))))
 
       path = "./output/dDatadPar/dDatadPar_"+self.name
       np.savetxt(path, derivative)
@@ -2557,7 +2558,7 @@ class FisherLsst(object):
          ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
       #
       # CMB lensing kernel
-      W = np.array(map(self.w_k.f, 1./(1.+Z)))
+      W = np.array(list(map(self.w_k.f, 1./(1.+Z))))
       H = self.u.hubble(Z) / 3.e5   # H/c in (h Mpc^-1)
       ax.plot(Z, W/H * 0.5 * np.max(dndzFull)/np.max(W/H), 'b', label=r'$W_{\kappa_\text{CMB}}$')
       #
@@ -2601,7 +2602,7 @@ class FisherLsst(object):
 #         ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
 #      #
 #      # CMB lensing kernel
-#      W = np.array(map(self.w_k.f, 1./(1.+Z)))
+#      W = np.array(list(map(self.w_k.f, 1./(1.+Z))))
 #      H = self.u.hubble(Z) / 3.e5   # H/c in (h Mpc^-1)
 #      ax.plot(Z, W/H, 'k', label=r'$W_{\kappa_\text{CMB}}$')
 #      #
@@ -2664,14 +2665,14 @@ class FisherLsst(object):
             zMax = 1./self.w_g[iBin].aMin-1.
             Z = np.linspace(zMin, zMax, 1001)
             # evaluate dn/dz
-            dndz = np.array(map(w_g[iBin].dndz, Z))
+            dndz = np.array(list(map(w_g[iBin].dndz, Z)))
             dndz /= (180.*60./np.pi)**2 # convert from 1/sr to 1/arcmin^2
             # plot it
 #            ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
             ax.plot(Z, dndz, c=plt.cm.autumn(1.*iBin/self.nBins), lw=1, alpha=0.3)
 
       tStop = time()
-      print "took "+str((tStop-tStart)/60.)+" min"
+      print("took "+str((tStop-tStart)/60.)+" min")
       #
       ax.set_xlabel(r'$z$')
       ax.set_ylabel(r'$dN / d\Omega\; dz$ [arcmin$^{-2}$]')
@@ -3738,7 +3739,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*i2pt/self.nGG)
@@ -3775,7 +3776,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*i2pt/self.nGG)
@@ -3812,7 +3813,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*i2pt/self.nGG)
@@ -3849,7 +3850,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*i2pt/self.nGG)
@@ -3885,7 +3886,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*(i2pt-self.nGG)/self.nGS)
@@ -3921,7 +3922,7 @@ class FisherLsst(object):
             L = extractMaskedVec(self.L, mask=self.lMaxMask[I])
             dlnDdlnP = extractMaskedVec(self.derivativeDataVector[iPar, :], mask=self.lMaxMask, I=I)
             dlnDdlnP /= extractMaskedVec(self.dataVector, mask=self.lMaxMask, I=I)
-            if self.cosmoPar.fiducial[iPar] <> 0.:
+            if self.cosmoPar.fiducial[iPar] != 0.:
                dlnDdlnP *= self.cosmoPar.fiducial[iPar]
             color = Colors[iPar]
             color = darkerLighter(color, amount=-0.5*(i2pt-(self.nGG+self.nGS))/self.nSS)
@@ -4168,8 +4169,8 @@ class FisherLsst(object):
    def plotSingleDerivative(self, ab, i2pt, iPar):
       """Derivative of the desired 2pt function wrt the desired parameter.
       """
-      print "2-pt function:", ab, i2pt
-      print "Parameter:", self.fullPar.names[iPar]
+      print("2-pt function:", ab, i2pt)
+      print("Parameter:", self.fullPar.names[iPar])
       
       if ab=='kk':
          i2pt += 0
@@ -4190,7 +4191,7 @@ class FisherLsst(object):
       ax=fig.add_subplot(111)
       #
       dlnDdlnP = self.derivativeDataVector[iPar, i2pt*self.nL:(i2pt+1)*self.nL] / self.dataVector[i2pt*self.nL:(i2pt+1)*self.nL]
-      if self.fullPar.fiducial[iPar] <> 0.:
+      if self.fullPar.fiducial[iPar] != 0.:
          dlnDdlnP *= self.fullPar.fiducial[iPar]
 #      color = Colors[iPar]
       ax.plot(self.L, dlnDdlnP, 'b', lw=3)

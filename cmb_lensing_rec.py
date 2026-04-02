@@ -41,37 +41,37 @@ class CMBLensRec(object):
       pool = Pool(ncpus=self.nProc)
       
       # diagonal covariances
-      print "Computing A_TT"
+      print("Computing A_TT")
       tStart = time()
       data[:,1] = np.array(pool.map(self.A_TT, self.L))
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
+      print("took", (tStop-tStart)/60., "min")
       
-      print "Computing A_TE"
+      print("Computing A_TE")
       tStart = time()
       data[:,2] = np.array(pool.map(self.A_TE, self.L))
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing A_TB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing A_TB")
       tStart = time()
       data[:,3] = np.array(pool.map(self.A_TB, self.L))
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing A_EE"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing A_EE")
       tStart = time()
       data[:,4] = np.array(pool.map(self.A_EE, self.L))
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing A_EB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing A_EB")
       tStart = time()
       data[:,5] = np.array(pool.map(self.A_EB, self.L))
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
+      print("took", (tStop-tStart)/60., "min")
       
       # load diagonal covariances
       self.N_TT = data[:,1]
@@ -81,76 +81,76 @@ class CMBLensRec(object):
       self.N_EB = data[:,5]
       
       # non-diagonal covariances
-      print "Computing N_TT_TE"
+      print("Computing N_TT_TE")
       tStart = time()
       data[:,6] = np.array(pool.map(self.N_TT_TE, self.L))
       data[:,6] *= self.N_TT * self.N_TE / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TT_TB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TT_TB")
       tStart = time()
       data[:,7] = np.array(pool.map(self.N_TT_TB, self.L))
       data[:,7] *= self.N_TT * self.N_TB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TT_EE"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TT_EE")
       tStart = time()
       data[:,8] = np.array(pool.map(self.N_TT_EE, self.L))
       data[:,8] *= self.N_TT * self.N_EE / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TT_EB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TT_EB")
       tStart = time()
       data[:,9] = np.array(pool.map(self.N_TT_EB, self.L))
       data[:,9] *= self.N_TT * self.N_EB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TE_TB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TE_TB")
       tStart = time()
       data[:,10] = np.array(pool.map(self.N_TE_TB, self.L))
       data[:,10] *= self.N_TE * self.N_TB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TE_EE"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TE_EE")
       tStart = time()
       data[:,11] = np.array(pool.map(self.N_TE_EE, self.L))
       data[:,11] *= self.N_TE * self.N_EE / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TE_EB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TE_EB")
       tStart = time()
       data[:,12] = np.array(pool.map(self.N_TE_EB, self.L))
       data[:,12] *= self.N_TE * self.N_EB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TB_EE"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TB_EE")
       tStart = time()
       data[:,13] = np.array(pool.map(self.N_TB_EE, self.L))
       data[:,13] *= self.N_TB * self.N_EE / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_TB_EB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_TB_EB")
       tStart = time()
       data[:,14] = np.array(pool.map(self.N_TB_EB, self.L))
       data[:,14] *= self.N_TB * self.N_EB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
-      print "Computing N_EE_EB"
+      print("took", (tStop-tStart)/60., "min")
+      print("Computing N_EE_EB")
       tStart = time()
       data[:,15] = np.array(pool.map(self.N_EE_EB, self.L))
       data[:,15] *= self.N_EE * self.N_EB / self.L**2
       np.savetxt(self.path, data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
+      print("took", (tStop-tStart)/60., "min")
       
       # load non-diagonal covariances
       self.N_TT_TE = data[:,6]
@@ -165,13 +165,13 @@ class CMBLensRec(object):
       self.N_EE_EB = data[:,15]
       
       # variance of mv estimator
-      print "Computing N_mv"
+      print("Computing N_mv")
       tStart = time()
       self.SaveNmv(data)
       tStop = time()
-      print "took", (tStop-tStart)/60., "min"
+      print("took", (tStop-tStart)/60., "min")
       
-      print "Total time:", (tStop-tStart0)/3600., "hours"
+      print("Total time:", (tStop-tStart0)/3600., "hours")
    
 
 
@@ -539,7 +539,7 @@ class CMBLensRec(object):
       
       result = integrate.dblquad(integrand, np.log(self.CMB.lMin), np.log(self.CMB.lMaxT), lambda lnl1: 0., lambda lnl1: np.pi, epsabs=0., epsrel=1.e-2)[0]
       result = L**2 / result
-      print L, result
+      print(L, result)
 
       if not np.isfinite(result):
          result = 0.
@@ -566,13 +566,13 @@ class CMBLensRec(object):
          result /= (2.*np.pi)**2
          result *= 2.
          return result
-      
-      # if first time, initialize integrator
-      if not hasattr(self.A_TT.__func__, "integ"):
-         self.A_TT.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
-         self.A_TT.integ(integrand, nitn=8, neval=1000)
 
-      result = self.A_TT.integ(integrand, nitn=1, neval=5000)
+      # if first time, initialize integrator
+      if not hasattr(self, '_integ_A_TT'):
+         self._integ_A_TT = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
+         self._integ_A_TT(integrand, nitn=8, neval=1000)
+
+      result = self._integ_A_TT(integrand, nitn=1, neval=5000)
       # L^2: convert from N^{0 phi} to N^{0 d}
       result = L**2 / result.mean
 
@@ -603,10 +603,10 @@ class CMBLensRec(object):
          return result
    
       # if first time, initialize integrator
-      if not hasattr(self.A_TE.__func__, "integ"):
-         self.A_TE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.A_TE.integ(integrand, nitn=8, neval=1000)
-      result = self.A_TE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_A_TE'):
+         self._integ_A_TE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_A_TE(integrand, nitn=8, neval=1000)
+      result = self._integ_A_TE(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
@@ -635,10 +635,10 @@ class CMBLensRec(object):
          return result
 
       # if first time, initialize integrator
-      if not hasattr(self.A_TB.__func__, "integ"):
-         self.A_TB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.A_TB.integ(integrand, nitn=8, neval=1000)
-      result = self.A_TB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_A_TB'):
+         self._integ_A_TB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_A_TB(integrand, nitn=8, neval=1000)
+      result = self._integ_A_TB(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
@@ -666,10 +666,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.A_EE.__func__, "integ"):
-         self.A_EE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.A_EE.integ(integrand, nitn=8, neval=1000)
-      result = self.A_EE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_A_EE'):
+         self._integ_A_EE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_A_EE(integrand, nitn=8, neval=1000)
+      result = self._integ_A_EE(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
@@ -697,10 +697,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.A_EB.__func__, "integ"):
-         self.A_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.A_EB.integ(integrand, nitn=8, neval=1000)
-      result = self.A_EB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_A_EB'):
+         self._integ_A_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_A_EB(integrand, nitn=8, neval=1000)
+      result = self._integ_A_EB(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
@@ -727,10 +727,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.A_BB.__func__, "integ"):
-         self.A_BB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.A_BB.integ(integrand, nitn=8, neval=1000)
-      result = self.A_BB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_A_BB'):
+         self._integ_A_BB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_A_BB(integrand, nitn=8, neval=1000)
+      result = self._integ_A_BB(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
@@ -770,10 +770,10 @@ class CMBLensRec(object):
          return result
 
       # if first time, initialize integrator
-      if not hasattr(self.N_TT_TE.__func__, "integ"):
-         self.N_TT_TE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TT_TE.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TT_TE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TT_TE'):
+         self._integ_N_TT_TE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TT_TE(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TT_TE(integrand, nitn=1, neval=5000)
       return result.mean
 
    def N_TT_TB(self, L):
@@ -802,10 +802,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TT_TB.__func__, "integ"):
-         self.N_TT_TB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TT_TB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TT_TB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TT_TB'):
+         self._integ_N_TT_TB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TT_TB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TT_TB(integrand, nitn=1, neval=5000)
       return result.mean
       
 
@@ -835,12 +835,12 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TT_TE.__func__, "integ"):
-         self.N_TT_TE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TT_TE.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TT_TE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TT_EE'):
+         self._integ_N_TT_EE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TT_EE(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TT_EE(integrand, nitn=1, neval=5000)
       return result.mean
-      
+
 
    def N_TT_EB(self, L):
       """N_alpha_beta from Hu & Okamoto,
@@ -868,10 +868,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TT_EB.__func__, "integ"):
-         self.N_TT_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TT_EB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TT_EB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TT_EB'):
+         self._integ_N_TT_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TT_EB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TT_EB(integrand, nitn=1, neval=5000)
       return result.mean
 
 
@@ -901,10 +901,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TE_TB.__func__, "integ"):
-         self.N_TE_TB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TE_TB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TE_TB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TE_TB'):
+         self._integ_N_TE_TB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TE_TB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TE_TB(integrand, nitn=1, neval=5000)
       return result.mean
 
 
@@ -934,10 +934,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TE_EE.__func__, "integ"):
-         self.N_TE_EE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TE_EE.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TE_EE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TE_EE'):
+         self._integ_N_TE_EE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TE_EE(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TE_EE(integrand, nitn=1, neval=5000)
       return result.mean
       
 
@@ -967,10 +967,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TE_EB.__func__, "integ"):
-         self.N_TE_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TE_EB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TE_EB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TE_EB'):
+         self._integ_N_TE_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TE_EB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TE_EB(integrand, nitn=1, neval=5000)
       return result.mean
 
    def N_TB_EE(self, L):
@@ -999,10 +999,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TB_EE.__func__, "integ"):
-         self.N_TB_EE.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TB_EE.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TB_EE.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TB_EE'):
+         self._integ_N_TB_EE = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TB_EE(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TB_EE(integrand, nitn=1, neval=5000)
       return result.mean
 
 
@@ -1032,10 +1032,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_TB_EB.__func__, "integ"):
-         self.N_TB_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
-         self.N_TB_EB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_TB_EB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_TB_EB'):
+         self._integ_N_TB_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(min(self.CMB.lMaxT, self.CMB.lMaxP))], [0., np.pi]])
+         self._integ_N_TB_EB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_TB_EB(integrand, nitn=1, neval=5000)
       return result.mean
 
 
@@ -1065,10 +1065,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_EE_EB.__func__, "integ"):
-         self.N_EE_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.N_EE_EB.integ(integrand, nitn=8, neval=1000)
-      result = self.N_EE_EB.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_EE_EB'):
+         self._integ_N_EE_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_N_EE_EB(integrand, nitn=8, neval=1000)
+      result = self._integ_N_EE_EB(integrand, nitn=1, neval=5000)
       return result.mean
 
 
@@ -1088,7 +1088,7 @@ class CMBLensRec(object):
          Pphi = data[:, 5] * (2.*np.pi) / L**4
          ax.plot(L, L**4/(2.*np.pi)*Pphi, 'k-', lw=3, label=r'signal')
       else:
-         Pkappa = np.array(map(fPkappa, self.L))
+         Pkappa = np.array(list(map(fPkappa, self.L)))
          ax.plot(self.L, Pkappa * 4./(2.*np.pi), 'k-', lw=3, label=r'signal')
       #
 #      # read N_mv for the true Planck map 2015 XV
@@ -1166,7 +1166,7 @@ class CMBLensRec(object):
    # SNR on Cld, including reconstruction noise
    # and cosmic var if wanted
    def snrTT(self, fClkappa, cosmicVar=False):
-      Clkappa = np.array(map(fClkappa, self.L))
+      Clkappa = np.array(list(map(fClkappa, self.L)))
       # convert Clkappa to Cld
       Cld = 4. * Clkappa / self.L**2
       # get rid of artificial zeros in noise
@@ -1202,14 +1202,14 @@ class CMBLensRec(object):
          for theta in Theta:
             result = integrand(l1, theta)
       tStop = time()
-      print "took", (tStop-tStart)/(NL1*Ntheta), "sec per evaluation,"
+      print("took", (tStop-tStart)/(NL1*Ntheta), "sec per evaluation,")
       
       # time the integral
       tStart = time()
       integral = integrate.dblquad(integrand, 0., 2.*np.pi, lambda theta: self.lMin, lambda theta: self.lMax, epsabs=0., epsrel=1.e-1)[0]
       result = L**2 / integral
       tStop = time()
-      print "took", tStop-tStart, "sec for the integral"
+      print("took", tStop-tStart, "sec for the integral")
       
       # took 400sec=7min with epsrel = 1.e-2, ie 2.e6 evaluations
       # took 200sec=3min with epsrel = 5.e-2, ie 1.e6 evaluations
@@ -1327,7 +1327,7 @@ class CMBLensRec(object):
       #
       for iL in range(len(L)):
          f = lambda l1: self.snr2DensitySymLowL_TT(L[iL], l1)
-         snr2Density = np.array(map(f, L1))
+         snr2Density = np.array(list(map(f, L1)))
          # expected value if only counting number of modes
          dNLkappadlnl_theory = L1**2 / (np.pi)# * L[iL]**4
 
@@ -1337,7 +1337,7 @@ class CMBLensRec(object):
          data[:,1] = snr2Density
          data[:,2] = dNLkappadlnl_theory
          path = "./output/cmblensrec/"+self.CMB.name+"/dsnr2_dlnl_L"+intExpForm(L[iL])+".txt"
-         print "saving to "+path
+         print("saving to "+path)
          np.savetxt(path, data)
          
          # normalize both, for plot
@@ -1446,14 +1446,14 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.sourceDist_TT.__func__, "integ"):
-         self.sourceDist_TT.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
-         self.sourceDist_TT.integ(integrand, nitn=8, neval=1000)
-      result = self.sourceDist_TT.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_sourceDist_TT'):
+         self._integ_sourceDist_TT = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
+         self._integ_sourceDist_TT(integrand, nitn=8, neval=1000)
+      result = self._integ_sourceDist_TT(integrand, nitn=1, neval=5000)
       result = L**2 / result.mean
       if not np.isfinite(result):
          result = 0.
-      print L, z, result
+      print(L, z, result)
       return result
    
    
@@ -1485,7 +1485,7 @@ class CMBLensRec(object):
             l = L[iL]
             SourceDistTT[iZ, iL] = self.sourceDist_TT(l, z)
       
-      print SourceDistTT
+      print(SourceDistTT)
       
       # make the color plot
       ZZ,LL = np.meshgrid(zEdges, LEdges, indexing='ij')
@@ -1538,7 +1538,7 @@ class CMBLensRec(object):
       Lminusl = np.sqrt( (L-lx)**2 + ly**2 )
       Arg = np.array([(l.flatten()[i], Lminusl.flatten()[i]) for i in range(len(l.flatten()))])
       #
-      Result = np.array(map(f, Arg))
+      Result = np.array(list(map(f, Arg)))
       Result.reshape(np.shape(l))
       return lx, ly, Result
    
@@ -1583,10 +1583,10 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.relativeNoiseWhiteTrispec_TT.__func__, "integ"):
-         self.relativeNoiseWhiteTrispec_TT.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.relativeNoiseWhiteTrispec_TT.integ(integrand, nitn=8, neval=1000)
-      result = self.relativeNoiseWhiteTrispec_TT.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_relativeNoiseWhiteTrispec_TT'):
+         self._integ_relativeNoiseWhiteTrispec_TT = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_relativeNoiseWhiteTrispec_TT(integrand, nitn=8, neval=1000)
+      result = self._integ_relativeNoiseWhiteTrispec_TT(integrand, nitn=1, neval=5000)
 
       result = result.mean**2
       result *= self.fN_phi_TT(L)
@@ -1629,11 +1629,11 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.relativeNoiseWhiteTrispec_EB.__func__, "integ"):
-         self.relativeNoiseWhiteTrispec_EB.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
-         self.relativeNoiseWhiteTrispec_EB.integ(integrand, nitn=10, neval=10000)
-#      result = self.relativeNoiseWhiteTrispec_EB.integ(integrand, nitn=50, neval=5000)
-      result = self.relativeNoiseWhiteTrispec_EB.integ(integrand, nitn=10, neval=1000)
+      if not hasattr(self, '_integ_relativeNoiseWhiteTrispec_EB'):
+         self._integ_relativeNoiseWhiteTrispec_EB = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxP)], [0., np.pi]])
+         self._integ_relativeNoiseWhiteTrispec_EB(integrand, nitn=10, neval=10000)
+#      result = self._integ_relativeNoiseWhiteTrispec_EB(integrand, nitn=50, neval=5000)
+      result = self._integ_relativeNoiseWhiteTrispec_EB(integrand, nitn=10, neval=1000)
 
       result = result.mean**2
       result *= self.fN_phi_EB(L)
@@ -1650,10 +1650,10 @@ class CMBLensRec(object):
       data[:,0] = self.L.copy()
       # parallelize the integral evaluations
       pool = Pool(ncpus=self.nProc)
-      print "relative noise from trispectrum: TT"
+      print("relative noise from trispectrum: TT")
       data[:,1] = np.array(pool.map(self.relativeNoiseWhiteTrispec_TT, self.L))
       np.savetxt(path, data)
-      print "relative noise from trispectrum: EB"
+      print("relative noise from trispectrum: EB")
       data[:,2] = np.array(pool.map(self.relativeNoiseWhiteTrispec_EB, self.L))
       np.savetxt(path, data)
 
@@ -1676,10 +1676,10 @@ class CMBLensRec(object):
       # for a flux cut of 5mJy instead of 200mJy
       Trispec = 3.5e-20
       
-      print "TT"
-      print TT
-      print "EB"
-      print EB
+      print("TT")
+      print(TT)
+      print("EB")
+      print(EB)
 
       # conversion factor
       fig=plt.figure(0)
@@ -1843,13 +1843,13 @@ class CMBLensRec(object):
       Ell = np.logspace(np.log10(10.), np.log10(2.*self.CMB.lMaxT), NL)
       ell = np.logspace(np.log10(10.), np.log10(self.CMB.lMaxT), Nl)
       table = np.zeros((NL, Nl))
-      print "precompute the "+str(m)+"-th multipole of f_TT"
+      print("precompute the "+str(m)+"-th multipole of f_TT")
       # parallelize the integral evaluations
       pool = Pool(ncpus=self.nProc)
       for iL in range(NL):
          f = lambda il: self.f_TT_multipole(Ell[iL], ell[il], m)
          table[iL, :] = np.array(pool.map(f, range(Nl)))
-         print "- done "+str(iL+1)+" of "+str(NL)
+         print("- done "+str(iL+1)+" of "+str(NL))
       # save the table
       np.savetxt(self.directory+"/Llong_fTTmultipole_m"+str(m)+".txt", Ell)
       np.savetxt(self.directory+"/lshort_fTTmultipole_m"+str(m)+".txt", ell)
@@ -1869,7 +1869,7 @@ class CMBLensRec(object):
       '''Interpolate f_TT_multipole(L, l, m),
       for speed.
       '''
-      print "interpolate the "+str(m)+"-th multipole of f_TT"
+      print("interpolate the "+str(m)+"-th multipole of f_TT")
       Ell = np.genfromtxt(self.directory+"/Llong_fTTmultipole_m"+str(m)+".txt")
       ell = np.genfromtxt(self.directory+"/lshort_fTTmultipole_m"+str(m)+".txt")
       table = np.genfromtxt(self.directory+"/fTTmultipole_m"+str(m)+".txt")
@@ -1903,12 +1903,12 @@ class CMBLensRec(object):
                f = lambda l: self.f_TT_multipole6_interp(L,l)
             elif m==8:
                f = lambda l: self.f_TT_multipole8_interp(L,l)
-            Finterp = np.array(map(f, ell))
+            Finterp = np.array(list(map(f, ell)))
             ax.loglog(ell, np.abs(Finterp), c=plt.cm.winter(iL*1./len(Ell)), label=r'$L=$'+str(np.int(L)))
             #
             # theory multipole, to first order in L/l
             f = lambda l: self.f_TT_multipole_squeezed(L,l,m)
-            Ftheory = np.array(map(f, ell))
+            Ftheory = np.array(list(map(f, ell)))
             ax.loglog(ell, np.abs(Ftheory), c=plt.cm.winter(iL*1./len(Ell)), ls='--')
          #
          ax.loglog([], [], c=plt.cm.winter(0.), label=r'non-perturbative')
@@ -1997,7 +1997,7 @@ class CMBLensRec(object):
       result = (L**2/2.)**2 / result
       if not np.isfinite(result):
          result = 0.
-      print "- done L="+str(L), result
+      print("- done L="+str(L), result)
       return result
 
 
@@ -2024,19 +2024,19 @@ class CMBLensRec(object):
             result *= l**2 / (2.*np.pi)**2
             result *= 2.   # because half of the angular integration domain
          if not np.isfinite(result):
-            print "problem:", L, l, theta, l1, l2, phi
+            print("problem:", L, l, theta, l1, l2, phi)
             result = 0.
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.N_k_TT_test.__func__, "integ"):
-         self.N_k_TT_test.__func__.integ = vegas.Integrator([[np.log(1.), np.log(self.CMB.lMaxT)], [0., np.pi]])
-         self.N_k_TT_test.integ(integrand, nitn=8, neval=1000)
-      result = self.N_k_TT_test.integ(integrand, nitn=1, neval=5000)
+      if not hasattr(self, '_integ_N_k_TT_test'):
+         self._integ_N_k_TT_test = vegas.Integrator([[np.log(1.), np.log(self.CMB.lMaxT)], [0., np.pi]])
+         self._integ_N_k_TT_test(integrand, nitn=8, neval=1000)
+      result = self._integ_N_k_TT_test(integrand, nitn=1, neval=5000)
       result = (L**2/2.)**2 / result.mean
       if not np.isfinite(result):
          result = 0.
-      print "- done L="+str(int(L))
+      print("- done L="+str(int(L)))
       return result
 
 
@@ -2046,39 +2046,39 @@ class CMBLensRec(object):
       data[:,0] = self.L.copy()
       # parallelize the integral evaluations
       pool = Pool(ncpus=self.nProc)
-      print "test: recover Hu & Okamoto 2002"
+      print("test: recover Hu & Okamoto 2002")
       data[:,1] = np.array(pool.map(self.N_k_TT_test, self.L))
       np.savetxt(path, data)
-      print "Noise: m=0"
+      print("Noise: m=0")
       f = lambda L: self.N_k_TT_m(L, m=0)
       data[:,2] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=0, suboptimal"
+      print("Noise: m=0, suboptimal")
       f = lambda L: self.N_k_TT_m(L, m=0, optimal=False)
       data[:,3] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=2"
+      print("Noise: m=2")
       f = lambda L: self.N_k_TT_m(L, m=2)
       data[:,4] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=2, suboptimal"
+      print("Noise: m=2, suboptimal")
       f = lambda L: self.N_k_TT_m(L, m=2, optimal=False)
       data[:,5] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=4"
+      print("Noise: m=4")
       f = lambda L: self.N_k_TT_m(L, m=4)
       data[:,6] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=6"
+      print("Noise: m=6")
       f = lambda L: self.N_k_TT_m(L, m=6)
       data[:,7] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "Noise: m=8"
+      print("Noise: m=8")
       f = lambda L: self.N_k_TT_m(L, m=8)
       data[:,8] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
       '''
-      print "Save noise on no-monopole lensing estimator"
+      print("Save noise on no-monopole lensing estimator")
       data[:,5] = np.array(pool.map(self.N_k_TT_nomono, self.L))
       np.savetxt(path, data)
       '''
@@ -2134,7 +2134,7 @@ class CMBLensRec(object):
          Pphi = data[:, 5] * (2.*np.pi) / L**4
          ax.plot(L, L**4 / 4. * Pphi, 'k-', lw=3, label=r'signal')
       else:
-         Pkappa = np.array(map(fPkappa, self.L))
+         Pkappa = np.array(list(map(fPkappa, self.L)))
          ax.plot(self.L, Pkappa * 4./(2.*np.pi), 'k-', lw=3, label=r'signal')
       #
       ax.legend(loc=2, labelspacing=0.)
@@ -2183,13 +2183,13 @@ class CMBLensRec(object):
          return result
       
       # if first time, initialize integrator
-      if not hasattr(self.A_TT.__func__, "integ"):
-         self.A_TT.__func__.integ = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
-         self.A_TT.integ(integrand, nitn=8, neval=1000)
+      if not hasattr(self, '_integ_A_TT'):
+         self._integ_A_TT = vegas.Integrator([[np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)], [0., np.pi]])
+         self._integ_A_TT(integrand, nitn=8, neval=1000)
 
-      result = self.A_TT.integ(integrand, nitn=1, neval=5000)
-#      result = self.A_TT.integ(integrand, nitn=8, neval=5000)
-#      result = self.A_TT.integ(integrand, nitn=4, neval=1000)
+      result = self._integ_A_TT(integrand, nitn=1, neval=5000)
+#      result = self._integ_A_TT(integrand, nitn=8, neval=5000)
+#      result = self._integ_A_TT(integrand, nitn=4, neval=1000)
 
       result = result.mean
 
@@ -2207,23 +2207,23 @@ class CMBLensRec(object):
       data[:,0] = self.L.copy()
       # parallelize the integral evaluations
       pool = Pool(ncpus=self.nProc)
-      print "lensed CMB: test"
+      print("lensed CMB: test")
       f = lambda l: self.A_TT_fg(l, self.CMB.funlensedTT)
       data[:,1] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "lensed CIB: multiplicative bias"
+      print("lensed CIB: multiplicative bias")
       f = lambda l: self.A_TT_fg(l, self.CMB.fCIB)
       data[:,2] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "lensed kSZ: multiplicative bias"
+      print("lensed kSZ: multiplicative bias")
       f = lambda l: self.A_TT_fg(l, self.CMB.fkSZ)
       data[:,3] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "lensed tSZ: multiplicative bias"
+      print("lensed tSZ: multiplicative bias")
       f = lambda l: self.A_TT_fg(l, self.CMB.ftSZ)
       data[:,4] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
-      print "lensed radio PS: multiplicative bias"
+      print("lensed radio PS: multiplicative bias")
       f = lambda l: self.A_TT_fg(l, self.CMB.fradioPoisson)
       data[:,5] = np.array(pool.map(f, self.L))
       np.savetxt(path, data)
@@ -2365,26 +2365,22 @@ class CMBLensRec(object):
          return result
 
       # if first time, initialize integrator
-      if not hasattr(self.secondaryLensedForegroundBias.__func__, "integ"):
-         print "wah"
-         self.secondaryLensedForegroundBias.__func__.integ = vegas.Integrator([[np.log(1.), np.log(2.*self.CMB.lMaxT)], # L-l is limited: goes into QE
+      if not hasattr(self, '_integ_secondaryLensedForegroundBias'):
+         print("wah")
+         self._integ_secondaryLensedForegroundBias = vegas.Integrator([[np.log(1.), np.log(2.*self.CMB.lMaxT)], # L-l is limited: goes into QE
                                                                               [0., np.pi],   # keep only half the domain (symmetry)
                                                                               [np.log(self.CMB.lMin), np.log(self.CMB.lMaxT)],   # l is limited: goes into QE
                                                                               [0., 2.*np.pi]])
 
-         self.secondaryLensedForegroundBias.integ(integrand, nitn=10, neval=1e6) # 7h33m run: 20, 1e5
-      print "hoohoo"
-      result = self.secondaryLensedForegroundBias.integ(integrand, nitn=30, neval=6e6) # 7h33m run: 60, 5e5
-      print "weehee"
-
-#         self.secondaryLensedForegroundBias.integ(integrand, nitn=1, neval=1e4) # 7h33m run: 20, 1e5
-#      print "hoohoo"
-#      result = self.secondaryLensedForegroundBias.integ(integrand, nitn=5, neval=6e4) # 7h33m run: 60, 5e5
-#      print "weehee"
+         self._integ_secondaryLensedForegroundBias(integrand, nitn=10, neval=1e6) # 7h33m run: 20, 1e5
+      print("hoohoo")
+      result = self._integ_secondaryLensedForegroundBias(integrand, nitn=30, neval=6e6) # 7h33m run: 60, 5e5
+      print("weehee")
 
 
-      print L0[0], result.sdev/result.mean
-      print result.summary()
+
+      print(L0[0], result.sdev/result.mean)
+      print(result.summary())
       return result.mean, result.sdev
 
 
