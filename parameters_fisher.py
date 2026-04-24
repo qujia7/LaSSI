@@ -517,6 +517,9 @@ class Parameters(object):
             # define Gaussian with correct mean and variance
             mean = par.fiducial[j]
             sigma = np.sqrt(invFisher[j,j])
+            # skip panels where sigma is zero (parameter not varied)
+            if sigma == 0. or not np.isfinite(sigma):
+               continue
             X = np.linspace(mean - lim*sigma, mean + lim*sigma, 201)
             Y = np.exp(-0.5*(X-mean)**2 / sigma**2)
             # plot it
@@ -547,6 +550,9 @@ class Parameters(object):
                sx = np.sqrt(invFisher[j,j])
                sy = np.sqrt(invFisher[i,i])
                sxy = invFisher[i,j]
+               # skip panels where either sigma is zero
+               if sx == 0. or sy == 0. or not (np.isfinite(sx) and np.isfinite(sy)):
+                  continue
                # plot the fiducial value
                ax.plot([meanx], [meany], 'k.')
                # covariance contour
@@ -757,7 +763,7 @@ class CosmoParams(Parameters):
    - "Planck priors" from Pat MCDonald
    '''
 
-   def __init__(self, massiveNu=False, wCDM=False, curvature=False, PlanckPrior=False, derivStepSize=1.):
+   def __init__(self, massiveNu=False, wCDM=False, curvature=False, PlanckPrior=False, derivStepSize=1., mnuFid=0.1001, hierarchy='normal'):
       '''Step sizes for derivatives inspired from Allison+15
       '''
       # scaling factor for the derivative step size,
@@ -833,8 +839,10 @@ class CosmoParams(Parameters):
          self.names = np.concatenate((self.names, np.array(['m_ncdm'])))
          self.namesLatex = np.concatenate((self.namesLatex, np.array([r'$M_\nu$'])))
          #
-         Mnu = 0.1001 #0.06 # eV, minimum possible sum of masses
-         normalHierarchy = True
+         Mnu = mnuFid # eV; 0.1001 default (LaSSI legacy), 0.06 matches Planck NPIPE fiducial
+         # 'normal' is LaSSI legacy; 'degenerate' (equal masses) supports
+         # any mSum >= 0 and is needed when mnuFid - step < 0.058 eV.
+         normalHierarchy = (hierarchy == 'normal')
          # compute neutrino masses
          self.fiducial = np.concatenate((self.fiducial, np.array([Mnu])))
          nuMasses = self.computeNuMasses(Mnu, normal=normalHierarchy)
@@ -937,7 +945,9 @@ class CosmoParams(Parameters):
 
    def computeNuMasses(self, mSum, normal=True):
       '''mSum: sum of neutrino masses in eV
-      normal=True for normal hierarchy
+      normal=True for normal hierarchy (requires mSum >= 0.058);
+      normal=False falls back to degenerate masses (equal), which
+      supports any mSum >= 0.
       output: masses in eV
       '''
       dmsq_atm = 2.5e-3 # eV^2
@@ -947,9 +957,8 @@ class CosmoParams(Parameters):
          m0 = optimize.brentq(f , 0., mSum)
          result = np.array([m0, np.sqrt(m0**2+dmsq_solar), np.sqrt(m0**2+dmsq_solar+dmsq_atm)])
       else:
-         f = lambda m0: m0 + np.sqrt(m0**2+dmsq_atm) + np.sqrt(m0**2+dmsq_atm+dmsq_solar) - mSum
-         m0 = optimize.brentq(f , 0., mSum)
-         result = np.array([m0, np.sqrt(m0**2+dmsq_atm), np.sqrt(m0**2+dmsq_atm+dmsq_solar)])
+         m0 = mSum / 3.0
+         result = np.array([m0, m0, m0])
       return result
 
 

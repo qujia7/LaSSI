@@ -107,3 +107,79 @@ source /home/jiaqu/.bashrc
 - The 2pt vs 4pt lensing information decomposition (studied in mnu_de Session 12) can be computed analytically here
 - `colormaps.py` can be dropped — viridis/plasma are built into modern matplotlib
 - The `__func__` pattern in cmb_lensing_rec.py has been refactored to `self._integ_METHOD` instance attributes (Python 3 compatible)
+
+## Chain-derived Planck prior (Fig. 7 reproduction variant)
+
+We can swap the LaSSI CAMB-based Planck Fisher (`Fisher_Planck_CAMB_withAlens.txt`) for a Fisher derived from Cobaya MCMC chains in the `mnu_de` project. Rationale: the chains use Planck NPIPE CamSpec + low-ell + EE_sroll2 with proper foregrounds/nuisance marginalisation, which is stronger than LaSSI's stylised 6-channel Gaussian-beam noise model — particularly for tau (sroll2).
+
+### Chain sources (at `/scratch/jiaqu/chains/`)
+| Chain | Model | Use for |
+|-------|-------|---------|
+| `mnu_cmb_only` | LCDM + mnu | LCDM Planck prior, A_L fixed |
+| `mnude_cmb_only` | LCDM + mnu + w0wa | w0wa Planck prior, A_L fixed |
+| `cmb_mnu_Alens` | LCDM + mnu + A_L | LCDM Planck prior, A_L sampled |
+| `cmb_mnude_Alens` | LCDM + mnu + w0wa + A_L | w0wa Planck prior, A_L sampled |
+
+All four are Planck-only (no lensing, no BAO). TTTEEE high-ell = NPIPE CamSpec; low-ell TT = Planck 2018; low-ell EE = sroll2. R-1 < 0.013.
+
+### Parameter basis conversion
+Chains sample `{ombh2, omch2, cosmomc_theta, logA, ns, tau, mnu, [w, wa], [Alens]}`. LaSSI uses `{Omega_cdm, Omega_b, A_s_ratio, n_s, h, tau_reio, m_nu, w_0, w_a, Omega_k, [A_L]}`. Conversion:
+- `Omega_cdm = omch2 / h^2`, `Omega_b = ombh2 / h^2`, `h = H0/100`, `A_s_ratio = As / 2.105e-9`
+- H0 and As are chain-derived parameters
+- Omega_k not sampled in these chains → embedded with huge diagonal (1e12), effectively fixed at 0
+
+### Scripts
+- `scripts/compute_planck_fisher_from_chains.py` — loads getdist chains, computes covariance in LaSSI basis, inverts to Fisher, saves to `Fisher_Planck_chain_chain_{lcdm,w0wa}_mnu[_Alens].txt` in `$LASSI_FISHER_OUT`.
+- `scripts/fig7_from_chains.py` — 1x3 bar plot comparing CAMB prior, chain prior (A_L fixed), and chain prior (A_L marginalised). Reads `$LSST_FISHER_SUFFIX` env var to switch between LSST Fisher caches (default mnu_fid=0.1001, or `mnu060`). Output: `fig7_from_chains[_SUFFIX].pdf`.
+
+### Key finding (2026-04-24)
+Chain prior gives substantially *smaller* R than CAMB prior in the paper's LSST Fisher at mnu_fid=0.1001:
+
+| Prior | 3x2pt R | 6x2pt R |
+|-------|---------|---------|
+| CAMB Fisher (A_L fix) | 2.37 | 1.70 |
+| Chain `mnude_cmb_only` (A_L fix) | 1.42 | 1.15 |
+| Chain `cmb_mnude_Alens` (A_L marg) | 1.52 | 1.20 |
+
+30%+ shift. Direction is consistent with the chain carrying more real Planck information (proper tau from sroll2, real data likelihoods). Secondary contributors: mnu wall effects in chain covariance.
+
+### mnu_fid consistency
+LaSSI's LSST Fisher is evaluated at mnu_fid = 0.1001 eV (normal hierarchy), whereas chains are at mnu_fid ~ 0.06 eV (NPIPE). Combining Fishers from different linearisation points is approximate — ~10-15% bias on sigma(mnu). To match the chains, `CosmoParams` accepts `mnuFid` and `hierarchy` kwargs (added 2026-04-24). Use:
+
+```python
+cosmoPar = CosmoParams(massiveNu=True, wCDM=True, curvature=True,
+                       PlanckPrior=True, mnuFid=0.06, hierarchy='degenerate')
+```
+
+`hierarchy='degenerate'` (equal masses) is required at mnu=0.06 because normal hierarchy has a physical minimum ~0.058 eV and the derivative low point (0.04 eV) falls below it.
+
+### Reproduction commands
+```bash
+cd /home/jiaqu/LaSSI
+
+# Step 1: chain-derived Planck Fishers (cheap, <1 min)
+python scripts/compute_planck_fisher_from_chains.py
+
+# Step 2a (default, uses existing LSST cache at mnu_fid=0.1001):
+python scripts/fig7_from_chains.py
+
+# Step 2b (regenerate LSST cache at mnu_fid=0.06; heavier). Two paths:
+#
+# SLURM batch (preferred, ~hours on 64 CPU): writes to scratch, copies
+# the gs/gks Fisher files back into the repo output/ tree on success.
+sbatch scripts/sbatch_lsst_fisher_mnu060.sh
+
+# Or debug node (same machinery, caller runs the shell directly):
+#   srun -n 1 -u bash scripts/run_driver_mnu060.sh
+#   # then manually copy the caches back:
+#   cp /scratch/jiaqu/lassi_mnu060/output/fisher/lsst_kgs_nBins10_nL50_magbias_outliers0.1_mnu060_fisherdata_*.txt output/fisher/
+
+# Step 2c: rerun the bar plot with the new cache.
+LSST_FISHER_SUFFIX=mnu060 python scripts/fig7_from_chains.py
+```
+
+Outputs under `$LASSI_FISHER_OUT` (default `/scratch/jiaqu/lassi_fisher`):
+- `Fisher_Planck_chain_chain_{lcdm,w0wa}_mnu[_Alens].txt`
+- `fig7_from_chains.pdf` (mnu_fid=0.1001)
+- `fig7_from_chains_mnu060.pdf` (mnu_fid=0.06, after driver_fisher_lsst_mnu060.py completes)
+- `output/fisher/lsst_kgs_nBins10_nL50_magbias_outliers0.1_mnu060_fisherdata_{gs,gks}.txt`
