@@ -25,7 +25,9 @@ import sys
 os.environ.setdefault('MPLBACKEND', 'Agg')
 
 OUT_DIR = os.environ.get('LASSI_FISHER_OUT', '/scratch/jiaqu/lassi_fisher')
+PLOT_DIR = os.environ.get('MNU_DE_PLOT_DIR', '/home/jiaqu/mnu_de/plots')
 os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(PLOT_DIR, exist_ok=True)
 _mpl_cache = os.path.join(OUT_DIR, 'mpl_cache')
 os.makedirs(_mpl_cache, exist_ok=True)
 os.environ.setdefault('MPLCONFIGDIR', _mpl_cache)
@@ -43,11 +45,12 @@ from parameters_fisher import (CosmoParams, GalaxyBiasParams,
 
 # ---- LSST Fisher cache selection ----
 SUFFIX = os.environ.get('LSST_FISHER_SUFFIX', '').strip()
-if SUFFIX == 'mnu060':
+if SUFFIX.startswith('mnu060'):
+    # 'mnu060' = CMB-S4 lensing noise; 'mnu060so5yr' = SO 5-yr noise
     MNU_BASE = 0.06
     MNU_FID_LASSI = 0.06
     HIERARCHY = 'degenerate'
-    tag = '_mnu060'
+    tag = f'_{SUFFIX}'
 else:
     MNU_BASE = 0.1001
     MNU_FID_LASSI = 0.1001
@@ -220,6 +223,6 @@ fig.suptitle(f'Fig. 7 reproduction (LSST Fisher: mnu_fid = {MNU_FID_LASSI} eV)',
              fontsize=13, y=1.02)
 plt.tight_layout()
 
-out_path = os.path.join(OUT_DIR, f'fig7_from_chains{tag}.pdf')
+out_path = os.path.join(PLOT_DIR, f'fig7_from_chains{tag}.pdf')
 fig.savefig(out_path, bbox_inches='tight')
 print(f'\nSaved {out_path}')
