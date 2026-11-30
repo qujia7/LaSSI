@@ -42,8 +42,17 @@ python driver_fisher_lsst.py
 
 The `output/` and `figures/` directories are created automatically.
 The default forecast uses 10 tomographic bins and 50 multipole bins (`nBins = 10`, `nL = 50`); for a quick test, set `nBins = 3` and `nL = 10` at the top of `driver_fisher_lsst.py`.
-Switch the `save` flags to `True` to cache the CMB lensing noise and Fisher matrices between runs, and uncomment any plotting call you like to generate the plots.
+The flag `saveFisher = True` (default) computes the power spectra, covariance, derivatives and Fisher matrices and saves them to `./output`; once this has run, `saveFisher = False` reloads them instead of recomputing.
+With `save=False`, `FisherLsst` only reloads and fails if `./output` holds no files from a previous run, so the other drivers need `save=True` on their first run.
+The CMB lensing noise (`CMBLensRec`) is computed on the first run and cached automatically.
+Uncomment any plotting call you like to generate the plots.
 On a machine without a display, set `MPLBACKEND=Agg`.
+In a batch job on a cluster where `$HOME` is read-only from the compute nodes (e.g. Trillium), point the matplotlib caches to a writable directory, otherwise the first TeX-rendered figure fails with a `PermissionError`:
+
+```
+export MPLCONFIGDIR=$SCRATCH/mpl_config XDG_CACHE_HOME=$SCRATCH/cache
+mkdir -p $MPLCONFIGDIR $XDG_CACHE_HOME
+```
 
 Other drivers:
 - `driver_debug_fisher_lsst.py`: debugging version of the main forecast.

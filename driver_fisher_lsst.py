@@ -40,6 +40,10 @@ magBias = True
 # forecast name
 name = None
 
+# True: compute the power spectra, covariance, derivatives and Fisher matrices, and save them to ./output
+# False: reload them from ./output (requires a previous run with saveFisher = True)
+saveFisher = True
+
 # Parallel evaluations
 nProc = 4   # not actually used
 
@@ -82,11 +86,11 @@ from fisher_lsst import *
 fsky = 0.35 # 0.4
 
 # same tomo bins for g and s
-fish = FisherLsst(cosmoPar, galaxyBiasPar, shearMultBiasPar, photoZPar, nBins=nBins, nL=nL, fsky=fsky, fNk=fNk, magBias=magBias, name=name, nProc=nProc, save=False)
+fish = FisherLsst(cosmoPar, galaxyBiasPar, shearMultBiasPar, photoZPar, nBins=nBins, nL=nL, fsky=fsky, fNk=fNk, magBias=magBias, name=name, nProc=nProc, save=saveFisher)
 
 
 # different tomo bins for g and s
-fishDiffgs = FisherLsst(cosmoPar, galaxyBiasPar, shearMultBiasPar, photoZPar, photoZSPar=photoZPar, nBins=nBins, nL=nL, fsky=fsky, fNk=fNk, magBias=magBias, name=name, nProc=nProc, save=False)
+fishDiffgs = FisherLsst(cosmoPar, galaxyBiasPar, shearMultBiasPar, photoZPar, photoZSPar=photoZPar, nBins=nBins, nL=nL, fsky=fsky, fNk=fNk, magBias=magBias, name=name, nProc=nProc, save=saveFisher)
 
 
 ##################################################################################
