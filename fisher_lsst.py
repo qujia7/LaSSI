@@ -2964,7 +2964,7 @@ class FisherLsst(object):
       # cross i,i+1
       ax1=plt.subplot(gs[1])
       i1 = self.nKK + self.nKG + self.nKS + 1
-      for iBin1 in [4,5,6,7]:
+      for iBin1 in range(4, min(8, self.nBins)):
          color = Colors[iBin1]
          ax1.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins-1):
@@ -2990,7 +2990,7 @@ class FisherLsst(object):
       # cross i,i+2
       ax2=plt.subplot(gs[2])
       i1 = self.nKK + self.nKG + self.nKS + 2
-      for iBin1 in [8,9]:
+      for iBin1 in range(8, min(10, self.nBins)):
          color = Colors[iBin1]
          ax2.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins-2):
@@ -3271,7 +3271,7 @@ class FisherLsst(object):
       # cross i,i+1
       ax1=plt.subplot(gs[1])
       i1 = self.nKK + self.nKG + self.nKS + 1
-      for iBin1 in [4,5,6,7]:
+      for iBin1 in range(4, min(8, self.nBins)):
          color = Colors[iBin1]
          ax1.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins-1):
@@ -3296,7 +3296,7 @@ class FisherLsst(object):
       # cross i,i+2
       ax2=plt.subplot(gs[2])
       i1 = self.nKK + self.nKG + self.nKS + 2
-      for iBin1 in [8,9]:
+      for iBin1 in range(8, min(10, self.nBins)):
          color = Colors[iBin1]
          ax2.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins-2):
