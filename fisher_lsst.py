@@ -2934,7 +2934,7 @@ class FisherLsst(object):
       # auto
       ax0=plt.subplot(gs[0])
       i1 = self.nKK + self.nKG + self.nKS
-      for iBin1 in [0,1,2,3]:
+      for iBin1 in range(min(4, self.nBins)):
          color = Colors[iBin1]
          ax0.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins):
@@ -3244,7 +3244,7 @@ class FisherLsst(object):
       # auto
       ax0=plt.subplot(gs[0])
       i1 = self.nKK + self.nKG + self.nKS
-      for iBin1 in [0,1,2,3]:
+      for iBin1 in range(min(4, self.nBins)):
          color = Colors[iBin1]
          ax0.plot([], [], c=color, label=r'$i='+str(iBin1)+'$')
       for iBin1 in range(self.nBins):
