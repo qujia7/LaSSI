@@ -597,8 +597,8 @@ class CMB(object):
       ax.plot(self.Nu/1.e9, DIradiops, label=r'Radio PS')
       #
       ax.legend(loc=2)
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xlim((1., 1.e4))
       ax.set_ylim((1., 1.e6))
       ax.set_xlabel(r'$\nu$ [GHz]')
@@ -621,8 +621,8 @@ class CMB(object):
       ax.plot(self.Nu/1.e9, DTradiops, label=r'Radio PS')
       #
       ax.legend(loc=2)
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_ylim((5.e-3, 1.e4))
       ax.set_xlabel(r'$\nu$ [GHz]')
       ax.set_ylabel(r'$\delta T_\text{RMS}$ [$\mu$K$_\text{CMB}$]')
@@ -644,8 +644,8 @@ class CMB(object):
       ax.plot(self.Nu/1.e9, DTradiopsRJ, label=r'Radio PS')
       #
       ax.legend(loc=2)
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_ylim((5.e-3, 1.e4))
       ax.set_xlabel(r'$\nu$ [GHz]')
       ax.set_ylabel(r'$\delta T_\text{RMS}$ [$\mu$K$_\text{RJ}$]')

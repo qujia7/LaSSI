@@ -143,7 +143,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(cosmoPar.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  diagFisherRelDiff[iStepFid,iPar], 'ko')
@@ -178,7 +178,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(cosmoPar.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  sRelDiff[iStepFid,iPar], 'ko')
@@ -214,7 +214,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(par2.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  sRelDiff[iStepFid,iPar], 'ko')
@@ -250,7 +250,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(par2.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  sRelDiff[iStepFid,iPar], 'ko')
@@ -286,7 +286,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(par2.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  sRelDiff[iStepFid,iPar], 'ko')
@@ -353,7 +353,7 @@ fig=plt.figure(0, figsize=(8,6))
 ax=fig.add_subplot(111)
 #
 for iPar in range(cosmoPar.nPar):
-   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='', alpha=0.5)
+   ax.fill_between(derivStepSizes, 0.25*iPar - 0.1*np.ones(nStep), 0.25*iPar + 0.1*np.ones(nStep), facecolor='gray', edgecolor='none', alpha=0.5)
    ax.axhline(0.25*iPar, color='gray', linestyle='--')
    #
    ax.plot(derivStepSizes[iStepFid], 0.25*iPar +  sMixedRelDiff[iStepFid,iPar], 'ko')

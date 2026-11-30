@@ -1110,7 +1110,7 @@ class CMBLensRec(object):
       #
       ax.legend(loc=2, labelspacing=0.)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='mask')
+      ax.set_yscale('log', nonpositive='mask')
       ax.set_xlabel(r'$L$', fontsize=24)
       ax.set_ylabel(r'$L^2C^{dd}_L / (2\pi) = 4C_L^\kappa  / (2\pi)$', fontsize=24)
       ax.set_ylim((3.e-11, 1.e-1))
@@ -1348,7 +1348,7 @@ class CMBLensRec(object):
          ax.plot(L1, dNLkappadlnl_theory, 'r', ls='--', lw=1)
       #
       ax.legend(loc=1)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_xlabel(r'$\ell_T$')
       ax.set_ylabel(r'$d\text{SNR}(\phi_L)^2/d\text{ln}\ell_T$')
       #ax.set_xlim((1., 5.e3))
@@ -2139,7 +2139,7 @@ class CMBLensRec(object):
       #
       ax.legend(loc=2, labelspacing=0.)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='mask')
+      ax.set_yscale('log', nonpositive='mask')
       ax.set_xlabel(r'$L$', fontsize=24)
       ax.set_ylabel(r'$C_L^\kappa$', fontsize=24)
 

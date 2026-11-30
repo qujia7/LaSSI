@@ -2555,7 +2555,7 @@ class FisherLsst(object):
          dndz = dnGdz_t(iBin, Z)
          dndz /= (180.*60./np.pi)**2 # convert from 1/sr to 1/arcmin^2
          # plot it
-         ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
+         ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='none', alpha=0.7)
       #
       # CMB lensing kernel
       W = np.array(list(map(self.w_k.f, 1./(1.+Z))))
@@ -2599,7 +2599,7 @@ class FisherLsst(object):
 #         dndz = np.array(map(self.w_g[iBin].dndz, Z))
 #         dndz /= (180.*60./np.pi)**2 # convert from 1/sr to 1/arcmin^2
 #         # plot it
-#         ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
+#         ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='none', alpha=0.7)
 #      #
 #      # CMB lensing kernel
 #      W = np.array(list(map(self.w_k.f, 1./(1.+Z))))
@@ -2668,7 +2668,7 @@ class FisherLsst(object):
             dndz = np.array(list(map(w_g[iBin].dndz, Z)))
             dndz /= (180.*60./np.pi)**2 # convert from 1/sr to 1/arcmin^2
             # plot it
-#            ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='', alpha=0.7)
+#            ax.fill_between(Z, 0., dndz, facecolor=plt.cm.autumn(1.*iBin/self.nBins), edgecolor='none', alpha=0.7)
             ax.plot(Z, dndz, c=plt.cm.autumn(1.*iBin/self.nBins), lw=1, alpha=0.3)
 
       tStop = time()
@@ -2677,7 +2677,7 @@ class FisherLsst(object):
       ax.set_xlabel(r'$z$')
       ax.set_ylabel(r'$dN / d\Omega\; dz$ [arcmin$^{-2}$]')
       if log:
-         ax.set_yscale('log', nonposy='clip')
+         ax.set_yscale('log', nonpositive='clip')
       
       # save figure if requested
       if path is not None:
@@ -2743,7 +2743,7 @@ class FisherLsst(object):
       corMat *= maskMat
       
       upperDiag = np.triu(np.ones(self.nData))
-      plt.imshow(corMat * upperDiag, interpolation='nearest', norm=LogNorm(vmin=1.e-4, vmax=1), cmap=cmaps.viridis_r)
+      plt.imshow(corMat * upperDiag, interpolation='nearest', norm=LogNorm(vmin=1.e-4, vmax=1), cmap=plt.cm.viridis_r)
       #
       ax.plot(np.arange(self.nData+1)-0.5, np.arange(self.nData+1)-0.5, 'k', lw=1)
       #
@@ -2836,7 +2836,7 @@ class FisherLsst(object):
       ax.plot(L, shot, ls='--', lw=1, color='grey')
       #
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_xlim((90., 2.5e3))
       ax.set_ylim((6.e-6, 2.5e-5))
@@ -2875,7 +2875,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_title(r'Galaxy $\times$ CMB lensing')
       ax.set_xlabel(r'$\ell$')
@@ -2912,7 +2912,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_title(r'CMB lensing $\times$ galaxy lensing')
       ax.set_xlabel(r'$\ell$')
@@ -2955,7 +2955,7 @@ class FisherLsst(object):
       ax0.set_xlim((90., 2.5e3))
       ax0.set_ylim((1.e-5, 1e-3))
       ax0.set_xscale('log')
-      ax0.set_yscale('log', nonposy='clip')
+      ax0.set_yscale('log', nonpositive='clip')
       plt.setp(ax0.get_xticklabels(), visible=False)
       #
       ax0.set_title(r'Clustering')
@@ -2982,7 +2982,7 @@ class FisherLsst(object):
       ax1.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax1.set_xlim((90., 2.5e3))
       ax1.set_xscale('log')
-      ax1.set_yscale('log', nonposy='clip')
+      ax1.set_yscale('log', nonpositive='clip')
       plt.setp(ax1.get_xticklabels(), visible=False)
       #
       ax1.set_ylabel(r'$\ell\; C_\ell^{g_ig_{i+1}}$', fontsize=18)
@@ -3009,7 +3009,7 @@ class FisherLsst(object):
       #
       ax2.set_xlim((90., 2.5e3))
       ax2.set_xscale('log')
-      ax2.set_yscale('log', nonposy='clip')
+      ax2.set_yscale('log', nonpositive='clip')
       #
       ax2.set_ylabel(r'$\ell\; C_\ell^{g_ig_{i+2}}$', fontsize=18)
       ax2.set_xlabel(r'$\ell$')
@@ -3059,7 +3059,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$\ell \; C_\ell^{g\kappa_g}$')
       ax.set_title(r'Galaxy $\times$ galaxy lensing')
@@ -3117,7 +3117,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$\ell \; C_\ell^{\kappa_g\kappa_g}$')
       ax.set_title(r'Shear tomography')
@@ -3149,7 +3149,7 @@ class FisherLsst(object):
       #
       ax.set_xlim((90., 2.5e3))
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_title(r'CMB lensing')
       ax.set_xlabel(r'$\ell$')
@@ -3184,7 +3184,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_title(r'Galaxy $\times$ CMB lensing')
       ax.set_xlabel(r'$\ell$')
@@ -3220,7 +3220,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #
       ax.set_title(r'CMB lensing $\times$ galaxy lensing')
       ax.set_xlabel(r'$\ell$')
@@ -3262,7 +3262,7 @@ class FisherLsst(object):
       #
       ax0.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax0.set_xscale('log')
-      ax0.set_yscale('log', nonposy='clip')
+      ax0.set_yscale('log', nonpositive='clip')
       plt.setp(ax0.get_xticklabels(), visible=False)
       #
       ax0.set_title(r'Clustering: $\sigma\left( C_\ell \right) / C_\ell$')
@@ -3288,7 +3288,7 @@ class FisherLsst(object):
       #
       ax1.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax1.set_xscale('log')
-      ax1.set_yscale('log', nonposy='clip')
+      ax1.set_yscale('log', nonpositive='clip')
       plt.setp(ax1.get_xticklabels(), visible=False)
       #
       ax1.set_ylabel(r'$g_i g_{i+1}$', fontsize=18)
@@ -3315,7 +3315,7 @@ class FisherLsst(object):
       #
       ax2.set_xlim((90., 2.5e3))
       ax2.set_xscale('log')
-      ax2.set_yscale('log', nonposy='clip')
+      ax2.set_yscale('log', nonpositive='clip')
       #
       ax2.set_ylabel(r'$g_i g_{i+2}$', fontsize=18)
       ax2.set_xlabel(r'$\ell$')
@@ -3365,7 +3365,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$\sigma\left( C_\ell^{g\kappa_g} \right) / C_\ell^{g\kappa_g}$')
       ax.set_title(r'Galaxy $\times$ galaxy lensing')
@@ -3422,7 +3422,7 @@ class FisherLsst(object):
       ax.set_xlim((90., 2.5e3))
       ax.legend(loc=1, fontsize='x-small', labelspacing=0., handlelength=0.4, borderaxespad=0.05)
       ax.set_xscale('log')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$\sigma\left( C_\ell^{\gamma\gamma} \right) / C_\ell^{\gamma\gamma}$')
       ax.set_title(r'Shear tomography')
@@ -3453,7 +3453,7 @@ class FisherLsst(object):
 #      ax.plot(L, std / d, '.-', lw=2, color='b')
 #      #
 #      ax.set_xscale('log')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      plt.setp(ax.get_xticklabels(), visible=False)
 #      #
 #      ax.set_title(r'CMB lensing')
@@ -3487,7 +3487,7 @@ class FisherLsst(object):
 #         i1 += 1
 #      #
 #      ax.set_xscale('log')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      plt.setp(ax.get_xticklabels(), visible=False)
 #      #
 #      ax.set_title(r'Galaxy - CMB lensing')
@@ -3523,7 +3523,7 @@ class FisherLsst(object):
 #      ax.set_xlim((90., 2.e3))
 #      ax.legend(loc=1, fontsize='x-small', labelspacing=0.)
 #      ax.set_xscale('log')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      plt.setp(ax.get_xticklabels(), visible=False)
 #      #
 #      ax.set_title(r'CMB lensing - galaxy lensing')
@@ -3563,7 +3563,7 @@ class FisherLsst(object):
 #      ax0.set_xlim((90., 2.e3))
 #      ax0.set_ylim((9.e-3, 2.5e-2))
 #      ax0.set_xscale('log')
-#      ax0.set_yscale('log', nonposy='clip')
+#      ax0.set_yscale('log', nonpositive='clip')
 #      plt.setp(ax0.get_xticklabels(), visible=False)
 #      #
 #      ax0.set_title(r'Clustering')
@@ -3587,7 +3587,7 @@ class FisherLsst(object):
 #         i1 += self.nBins - iBin1
 #      #
 #      ax1.set_xscale('log')
-#      ax1.set_yscale('log', nonposy='clip')
+#      ax1.set_yscale('log', nonpositive='clip')
 #      plt.setp(ax1.get_xticklabels(), visible=False)
 #      #
 #      ax1.set_ylabel(r'$g_i g_{i+1}$', fontsize=18)
@@ -3610,7 +3610,7 @@ class FisherLsst(object):
 #         i1 += self.nBins - iBin1
 #      #
 #      ax2.set_xscale('log')
-#      ax2.set_yscale('log', nonposy='clip')
+#      ax2.set_yscale('log', nonpositive='clip')
 #      #
 #      ax2.set_ylabel(r'$g_i g_{i+2}$', fontsize=18)
 #      ax2.set_xlabel(r'$\ell$')
@@ -3644,7 +3644,7 @@ class FisherLsst(object):
 #      #
 ##      ax.legend(loc=1)
 #      ax.set_xscale('log')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      ax.set_xlabel(r'$\ell$')
 #      ax.set_ylabel(r'$\sigma\left( C_\ell^{g\gamma} \right) / C_\ell^{g\gamma}$')
 #      ax.set_title(r'Galaxy $\times$ galaxy lensing')
@@ -3683,7 +3683,7 @@ class FisherLsst(object):
 #      ax.set_xlim((90., 2.e3))
 #      ax.legend(loc=1, labelspacing=0.05, handlelength=0.4, borderaxespad=0.01)
 #      ax.set_xscale('log')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      ax.set_xlabel(r'$\ell$')
 #      ax.set_ylabel(r'$\sigma\left( C_\ell^{\gamma\gamma} \right) / C_\ell^{\gamma\gamma}$')
 #      ax.set_title(r'Shear tomography')
@@ -3750,7 +3750,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       #ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{\kappa_\text{CMB}\kappa_\text{CMB}} / d\ln \text{Param.}$')
@@ -3787,7 +3787,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       #ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{g\kappa_\text{CMB}} / d\ln \text{Param.}$')
@@ -3824,7 +3824,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       #ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{\gamma\kappa_\text{CMB}} / d\ln \text{Param.}$')
@@ -3861,7 +3861,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       #ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{gg} / d\ln \text{Param.}$')
@@ -3897,7 +3897,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
 #      ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{gs} / d\ln \text{Param.}$')
@@ -3933,7 +3933,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
 #      ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.set_ylim((-6., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell^{ss} / d\ln \text{Param.}$')
@@ -3979,7 +3979,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat. error on $dC_\ell^{\kappa_\text{CMB}\kappa_\text{CMB}} / d\text{Param.}$')
@@ -4013,7 +4013,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat. error on $dC_\ell^{g\kappa_\text{CMB}} / d\text{Param.}$')
@@ -4047,7 +4047,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat. error on $dC_\ell^{\gamma\kappa_\text{CMB}} / d\text{Param.}$')
@@ -4081,7 +4081,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat error on $dC_\ell^{gg} / d\text{Param.}$')
@@ -4114,7 +4114,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
 #      ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat. error on $dC_\ell^{gs} / d\text{Param.}$')
@@ -4147,7 +4147,7 @@ class FisherLsst(object):
 #      ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
 #      ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.5, handletextpad=0.01, columnspacing=0.4, borderaxespad=0.01)
       ax.legend(loc=4, ncol=5, labelspacing=0.07, frameon=False, handlelength=0.7, handletextpad=0.1, columnspacing=0.5, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'Relat. error on $dC_\ell^{ss} / d\text{Param.}$')
@@ -4199,7 +4199,7 @@ class FisherLsst(object):
       #
       ax.grid()
       ax.legend(loc=4, ncol=5, labelspacing=0.05, frameon=False, handlelength=0.4, borderaxespad=0.01)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
 #      ax.set_ylim((-4., 4.))
       ax.set_xlabel(r'$\ell$')
       ax.set_ylabel(r'$d\ln C_\ell / d\ln \text{Param.}$')
@@ -4365,7 +4365,7 @@ class FisherLsst(object):
 ##         for iPar in range(len(sCosmo)):
 #            ax.plot(Photoz, sCosmo[iPar, :] / sCosmo[iPar, 0], label=parCosmo.namesLatex[iPar])
 #         #
-#         ax.set_xscale('log', nonposx='clip')
+#         ax.set_xscale('log', nonpositive='clip')
 ##         ax.legend(loc=2)
 #         ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
 #         ax.set_ylabel(r'$\sigma_\text{Param} / \sigma_\text{Perfect photo-z}$')
@@ -4419,8 +4419,8 @@ class FisherLsst(object):
 ##         for iPar in range(par.nPar):
 ##            ax.plot(Photoz, sPOverP[iPar, :], label=par.namesLatex[iPar])
 ##         #
-##         ax.set_xscale('log', nonposx='clip')
-##         ax.set_yscale('log', nonposy='clip')
+##         ax.set_xscale('log', nonpositive='clip')
+##         ax.set_yscale('log', nonpositive='clip')
 ###         ax.legend(loc=2)
 ##         ax.legend(loc=2, labelspacing=0.1, frameon=True, handlelength=1.)
 ##         ax.set_ylabel(r'$\sigma_\text{Param} / \text{Param}$')
@@ -4455,7 +4455,7 @@ class FisherLsst(object):
 #      for iPar in range(parCosmoLCDMMnuW0Wa.nPar):
 #         ax.plot(Photoz, sCosmoFull[iPar, :] / sCosmoLCDMMnuW0Wa[iPar, :], label=parCosmoFull.namesLatex[iPar])
 #      #
-#      ax.set_xscale('log', nonposx='clip')
+#      ax.set_xscale('log', nonpositive='clip')
 ##      ax.legend(loc=2)
 #      ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
 #      ax.set_ylabel(r'$\sigma_\text{Param}^\text{Full} / \sigma_\text{Param}^\text{no curv.}$')
@@ -4500,8 +4500,8 @@ class FisherLsst(object):
 #            darkLight += -0.75 * 1./self.nBins
 #            ax.plot(Photoz, sPhotoz[iPar, :], color=color)
 #         #
-#         ax.set_xscale('log', nonposx='clip')
-#         ax.set_yscale('log', nonposy='clip')
+#         ax.set_xscale('log', nonpositive='clip')
+#         ax.set_yscale('log', nonpositive='clip')
 #         ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
 #         ax.set_ylabel(r'Gaussian photo-z posterior')
 #         ax.set_xlabel(r'Gaussian photo-z prior')
@@ -4701,7 +4701,7 @@ class FisherLsst(object):
 ##         for iPar in range(len(sCosmo)):
 #            ax.plot(Photoz/(self.nBins-1.), sCosmo[iPar, :] / sCosmo[iPar, 0], label=parCosmo.namesLatex[iPar])
 #         #
-#         ax.set_xscale('log', nonposx='clip')
+#         ax.set_xscale('log', nonpositive='clip')
 #         ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
 #         ax.set_ylabel(r'$\sigma_\text{Param} / \sigma_\text{Perfect photo-z}$')
 #         ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -4751,8 +4751,8 @@ class FisherLsst(object):
 ##         for iPar in range(par.nPar):
 ##            ax.plot(Photoz, sPOverP[iPar, :], label=par.namesLatex[iPar])
 ##         #
-##         ax.set_xscale('log', nonposx='clip')
-##         ax.set_yscale('log', nonposy='clip')
+##         ax.set_xscale('log', nonpositive='clip')
+##         ax.set_yscale('log', nonpositive='clip')
 ###         ax.legend(loc=2)
 ##         ax.legend(loc=2, labelspacing=0.1, frameon=True, handlelength=1.)
 ##         ax.set_ylabel(r'$\sigma_\text{Param} / \text{Param}$')
@@ -4784,7 +4784,7 @@ class FisherLsst(object):
 #      for iPar in range(parCosmoLCDMMnuW0Wa.nPar):
 #         ax.plot(Photoz, sCosmoFull[iPar, :] / sCosmoLCDMMnuW0Wa[iPar, :], label=parCosmoFull.namesLatex[iPar])
 #      #
-#      ax.set_xscale('log', nonposx='clip')
+#      ax.set_xscale('log', nonpositive='clip')
 ##      ax.legend(loc=2)
 #      ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
 #      ax.set_ylabel(r'$\sigma_\text{Param}^\text{Full} / \sigma_\text{Param}^\text{no curv.}$')
@@ -4815,8 +4815,8 @@ class FisherLsst(object):
 #            darkLight += -0.75 * 1./parPhotoz.nPar
 #            ax.plot(Photoz/(self.nBins-1), sPhotoz[iPar, :], color=color, alpha=0.3)
 #         #
-#         ax.set_xscale('log', nonposx='clip')
-#         ax.set_yscale('log', nonposy='clip')
+#         ax.set_xscale('log', nonpositive='clip')
+#         ax.set_yscale('log', nonpositive='clip')
 #         ax.legend(loc=2)
 #         ax.set_ylabel(r'Posterior on outlier fraction $c_{ij}$')
 #         ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -4892,7 +4892,7 @@ class FisherLsst(object):
 #      for iPar in IPar:
 #         ax.plot(M, sigmasFull[iPar, :] / sigmasFull[iPar, 0], label=self.fullPar.namesLatex[iPar])
 #      #
-#      ax.set_xscale('log', nonposx='clip')
+#      ax.set_xscale('log', nonpositive='clip')
 #      ax.legend(loc=2)
 #      ax.set_ylabel(r'$\sigma_\text{Param} / \sigma_\text{Perfect shear bias}$')
 #      ax.set_xlabel(r'Shear bias prior')
@@ -4910,8 +4910,8 @@ class FisherLsst(object):
 #         color = plt.cm.autumn((iPar-IPar[0])/(len(IPar)-1.))
 #         ax.plot(M, sigmasFull[iPar, :], color=color, label=self.fullPar.namesLatex[iPar])
 #      #
-#      ax.set_xscale('log', nonposx='clip')
-#      ax.set_yscale('log', nonposy='clip')
+#      ax.set_xscale('log', nonpositive='clip')
+#      ax.set_yscale('log', nonpositive='clip')
 #      ax.legend(loc=2, labelspacing=0.05, handlelength=0.4, borderaxespad=0.01)
 #      ax.set_ylabel(r'$\sigma_\text{Param}$')
 #      ax.set_xlabel(r'Shear bias prior')
@@ -5240,7 +5240,7 @@ class FisherLsst(object):
          #ax.plot(Photoz, sCosmoGks[iPar, :] / sCosmoGks[iPar, 0], c=colors[iPar], ls='--')
          #ax.plot(Photoz, sCosmoGsnonull[iPar, :] / sCosmoGsnonull[iPar, 0], c=colors[iPar], ls=':')
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{Param} / \sigma_\text{Perfect photo-z}$')
       ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5262,7 +5262,7 @@ class FisherLsst(object):
       for iPar in range(parCosmo.nPar):
          ax.plot(Photoz, sCosmoGks[iPar,:] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{Param, gks} / \sigma_\text{Param}$')
@@ -5284,7 +5284,7 @@ class FisherLsst(object):
       for iPar in range(parCosmo.nPar):
          ax.plot(Photoz, sCosmoGsnonull[iPar,:] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{Param, no null} / \sigma_\text{Param}$')
@@ -5335,8 +5335,8 @@ class FisherLsst(object):
          #ax.plot(Photoz, sGPhotozGks[iPar, :], color=color, ls='--')
          #ax.plot(Photoz, sGPhotozGsnonull[iPar, :], color=color, ls=':')
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=True, handlelength=1.)
       ax.set_ylabel(r'Gaussian photo-z posterior')
       ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5371,8 +5371,8 @@ class FisherLsst(object):
          color = darkerLighter('b', amount=darkLight)
          ax.plot(Photoz, sGPhotozGks[iPar, :] / sGPhotozGs[iPar, :], color=color)
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{G photo-z, gks} / \sigma_\text{G photo-z}$')
@@ -5408,8 +5408,8 @@ class FisherLsst(object):
          color = darkerLighter('b', amount=darkLight)
          ax.plot(Photoz, sGPhotozGsnonull[iPar, :] / sGPhotozGs[iPar, :], color=color)
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{G photo-z, no null} / \sigma_\text{G photo-z}$')
       ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5440,8 +5440,8 @@ class FisherLsst(object):
          #ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGks[iPar, :], color=color, alpha=0.3, ls='--')
          #ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGsnonull[iPar, :], color=color, alpha=0.3, ls=':')
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2)
       ax.set_ylabel(r'Posterior on outlier fraction $c_{ij}$')
       ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5493,7 +5493,7 @@ class FisherLsst(object):
             ax.plot(Photoz, sCosmoGs2[iPar, :] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
             ax.plot(Photoz, sCosmoGs3[iPar, :] / sCosmoGs[iPar,:], c=colors[iPar], ls='--')
          #
-         ax.set_xscale('log', nonposx='clip')
+         ax.set_xscale('log', nonpositive='clip')
          #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
          ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
          ax.set_ylabel(r'$\sigma_\text{Param, diff bins} / \sigma_\text{Param, same bins}$')
@@ -5533,8 +5533,8 @@ class FisherLsst(object):
             color = darkerLighter('b', amount=darkLight)
             ax.plot(Photoz, sGPhotozGs2[iPar, :]/sGPhotozGs[iPar, :], color=color)
          #
-         ax.set_xscale('log', nonposx='clip')
-         #ax.set_yscale('log', nonposy='clip')
+         ax.set_xscale('log', nonpositive='clip')
+         #ax.set_yscale('log', nonpositive='clip')
          ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
          ax.set_ylabel(r'$\sigma_\text{Param, diff bins} / \sigma_\text{Param, same bins}$')
          ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5561,8 +5561,8 @@ class FisherLsst(object):
             color = darkerLighter('r', amount=darkLight)
             ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGs2[iPar, :]/sOutlierPhotozGs[iPar, :], color=color, alpha=0.3)
          #
-         ax.set_xscale('log', nonposx='clip')
-         #ax.set_yscale('log', nonposy='clip')
+         ax.set_xscale('log', nonpositive='clip')
+         #ax.set_yscale('log', nonpositive='clip')
          ax.legend(loc=2)
          ax.set_ylabel(r'$\sigma_{c_{ij} \text{ diff bins}} / \sigma_{c_{ij} \text{ same bins}}$')
          ax.set_xlabel(r'Gaussian photo-z prior')
@@ -5621,7 +5621,7 @@ class FisherLsst(object):
       for iPar in range(parCosmo.nPar):
          ax.plot(Photoz/(self.nBins-1), sCosmoGs[iPar, :] / sCosmoGs[iPar, 0], c=colors[iPar], label=parCosmo.namesLatex[iPar])
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       #ax.set_ylabel(r'$\sigma_\text{Param} / \sigma_\text{Perfect photo-z}$')
       ax.set_ylabel(r'Degradation in posterior uncertainty')
@@ -5644,7 +5644,7 @@ class FisherLsst(object):
       for iPar in range(parCosmo.nPar):
          ax.plot(Photoz/(self.nBins-1), sCosmoGks[iPar,:] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{Param, gks} / \sigma_\text{Param}$')
@@ -5666,7 +5666,7 @@ class FisherLsst(object):
       for iPar in range(parCosmo.nPar):
          ax.plot(Photoz/(self.nBins-1), sCosmoGsnonull[iPar,:] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
       #
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=2, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{Param, no null} / \sigma_\text{Param}$')
@@ -5710,8 +5710,8 @@ class FisherLsst(object):
          #ax.plot(Photoz, sGPhotozGks[iPar, :], color=color, ls='--')
          #ax.plot(Photoz, sGPhotozGsnonull[iPar, :], color=color, ls=':')
       #
-      ax.set_xscale('log', nonposx='clip')
-      #ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      #ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.set_ylabel(r'Degradation in Gaussian photo-z posterior')
       ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5743,8 +5743,8 @@ class FisherLsst(object):
          color = darkerLighter('b', amount=darkLight)
          ax.plot(Photoz/(self.nBins-1), sGPhotozGks[iPar,:]/sGPhotozGs[iPar,:], color=color)
       #
-      ax.set_xscale('log', nonposx='clip')
-      #ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      #ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{G photo-z, gks} / \sigma_\text{G photo-z}$')
       ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5776,8 +5776,8 @@ class FisherLsst(object):
          color = darkerLighter('b', amount=darkLight)
          ax.plot(Photoz/(self.nBins-1), sGPhotozGsnonull[iPar,:]/sGPhotozGs[iPar, :], color=color)
       #
-      ax.set_xscale('log', nonposx='clip')
-      #ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      #ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.set_ylabel(r'$\sigma_\text{G photo-z, no null} / \sigma_\text{G photo-z}$')
       ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5811,8 +5811,8 @@ class FisherLsst(object):
          #ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGks[iPar, :], color=color, alpha=0.3, ls='--')
          #ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGsnonull[iPar, :], color=color, alpha=0.3, ls=':')
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2)
       ax.set_ylabel(r'Posterior on outlier fraction $c_{ij}$')
       ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5836,8 +5836,8 @@ class FisherLsst(object):
          darkLight += -0.5 * 1./nCij
          ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGks[iPar,:]/ sOutlierPhotozGs[iPar,:], color=color, alpha=0.3)
       #
-      ax.set_xscale('log', nonposx='clip')
-      #ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      #ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2)
       ax.set_ylabel(r'Posterior on outlier fraction $c_{ij}$')
       ax.set_ylabel(r'$\sigma_{c_{ij}, \text{gks}} / \sigma_{c_{ij}}$')
@@ -5861,8 +5861,8 @@ class FisherLsst(object):
          darkLight += -0.5 * 1./nCij
          ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGsnonull[iPar,:]/ sOutlierPhotozGs[iPar,:], color=color, alpha=0.3)
       #
-      ax.set_xscale('log', nonposx='clip')
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_xscale('log', nonpositive='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.legend(loc=2)
       ax.set_ylabel(r'Posterior on outlier fraction $c_{ij}$')
       ax.set_ylabel(r'$\sigma_{c_{ij}, \text{no null}} / \sigma_{c_{ij}}$')
@@ -5913,7 +5913,7 @@ class FisherLsst(object):
             ax.plot(Photoz, sCosmoGs2[iPar, :] / sCosmoGs[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
             ax.plot(Photoz, sCosmoGs3[iPar, :] / sCosmoGs[iPar,:], c=colors[iPar], ls='--')
          #
-         ax.set_xscale('log', nonposx='clip')
+         ax.set_xscale('log', nonpositive='clip')
          ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
          ax.set_ylabel(r'$\sigma_\text{Param, diff bins} / \sigma_\text{Param, same bins}$')
          ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5952,8 +5952,8 @@ class FisherLsst(object):
             color = darkerLighter('b', amount=darkLight)
             ax.plot(Photoz, sGPhotozGs2[iPar, :]/sGPhotozGs[iPar, :], color=color)
          #
-         ax.set_xscale('log', nonposx='clip')
-         #ax.set_yscale('log', nonposy='clip')
+         ax.set_xscale('log', nonpositive='clip')
+         #ax.set_yscale('log', nonpositive='clip')
          ax.legend(loc=2, labelspacing=0.1, frameon=False, handlelength=1.)
          ax.set_ylabel(r'$\sigma_\text{Param, diff bins} / \sigma_\text{Param, same bins}$')
          ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -5983,8 +5983,8 @@ class FisherLsst(object):
             darkLight += -0.5 * 1./nCij
             ax.plot(Photoz/(self.nBins-1), sOutlierPhotozGs2[iPar, :]/sOutlierPhotozGs[iPar, :], color=color, alpha=0.3)
          #
-         ax.set_xscale('log', nonposx='clip')
-         ax.set_yscale('log', nonposy='clip')
+         ax.set_xscale('log', nonpositive='clip')
+         ax.set_yscale('log', nonpositive='clip')
          ax.legend(loc=2)
          ax.set_ylabel(r'$\sigma_{c_{ij} \text{ diff bins}} / \sigma_{c_{ij} \text{ same bins}}$')
          ax.set_xlabel(r'Prior on outlier fraction $c_{ij}$')
@@ -6131,7 +6131,7 @@ class FisherLsst(object):
       ax.plot([np.nan, fomGsnonullNoprior, fomGsNoprior, fomGksNoprior], 'ko--', label=r'no photoz prior')
       #
       ax.legend(loc=4, fontsize='x-small', labelspacing=0.1)
-      ax.set_yscale('log', nonposy='clip')
+      ax.set_yscale('log', nonpositive='clip')
       ax.set_xticks(range(4))
       ax.set_xticklabels(['Planck prior', 'gs no null', 'gs', 'gks'], rotation=45, ha='right')
       ax.set_ylabel(r'Dark energy FOM')
@@ -6235,7 +6235,7 @@ class FisherLsst(object):
       colors = prop_cycle.by_key()['color']
       for iPar in range(parCosmo.nPar):
          ax.plot(CijAbsBias, dThetaGks[iPar,:], c=colors[iPar], label=parCosmo.namesLatex[iPar])
-         ax.fill_between(CijAbsBias, dThetaGks[iPar,:]-sThetaGks[iPar,:], dThetaGks[iPar,:]+sThetaGks[iPar,:], facecolor=colors[iPar], edgecolor='', alpha=0.4)
+         ax.fill_between(CijAbsBias, dThetaGks[iPar,:]-sThetaGks[iPar,:], dThetaGks[iPar,:]+sThetaGks[iPar,:], facecolor=colors[iPar], edgecolor='none', alpha=0.4)
 
       #
       ax.set_xlim((CijAbsBias.min(), CijAbsBias.max()))
@@ -6243,7 +6243,7 @@ class FisherLsst(object):
       #ax.set_yscale('symlog', linthreshy=0.05)
       #ax.axhline(-0.05, c='gray', lw=0.5)
       #ax.axhline(0.05, c='gray', lw=0.5)
-      ax.set_xscale('log', nonposx='clip')
+      ax.set_xscale('log', nonpositive='clip')
       #ax.legend(loc=3, labelspacing=0.1, frameon=False, handlelength=1.)
       ax.legend(loc=3, labelspacing=0.1, frameon=True, framealpha=0.6, handlelength=1.)
       ax.set_ylabel(r'Parameter bias')
