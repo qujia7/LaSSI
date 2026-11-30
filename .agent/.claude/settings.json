@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tee /tmp/planck_fisher_camb.log)",
+      "Bash(python3 -u scripts/compute_planck_fisher_camb.py)",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(python)",
+      "Bash(python -u scripts/alens_mnu_degradation_bar.py)",
+      "Bash(python -u scripts/fig7_afix_reproduction.py)"
+    ],
+    "additionalDirectories": [
+      "/scratch/jiaqu"
+    ]
+  }
+}

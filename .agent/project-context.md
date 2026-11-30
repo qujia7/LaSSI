@@ -143,15 +143,28 @@ Chain prior gives substantially *smaller* R than CAMB prior in the paper's LSST 
 
 30%+ shift. Direction is consistent with the chain carrying more real Planck information (proper tau from sroll2, real data likelihoods). Secondary contributors: mnu wall effects in chain covariance.
 
-### mnu_fid consistency
-LaSSI's LSST Fisher is evaluated at mnu_fid = 0.1001 eV (normal hierarchy), whereas chains are at mnu_fid ~ 0.06 eV (NPIPE). Combining Fishers from different linearisation points is approximate — ~10-15% bias on sigma(mnu). To match the chains, `CosmoParams` accepts `mnuFid` and `hierarchy` kwargs (added 2026-04-24). Use:
+### mnu_fid consistency — RESOLVED (2026-04-24)
+LaSSI's default LSST Fisher is at mnu_fid = 0.1001 eV (normal hierarchy); chains are at mnu_fid ~ 0.06 eV (NPIPE). To test whether this linearisation mismatch was driving the CAMB-vs-chain R discrepancy, `CosmoParams` was extended with `mnuFid` and `hierarchy` kwargs:
 
 ```python
 cosmoPar = CosmoParams(massiveNu=True, wCDM=True, curvature=True,
                        PlanckPrior=True, mnuFid=0.06, hierarchy='degenerate')
 ```
 
-`hierarchy='degenerate'` (equal masses) is required at mnu=0.06 because normal hierarchy has a physical minimum ~0.058 eV and the derivative low point (0.04 eV) falls below it.
+`hierarchy='degenerate'` (equal masses) is required at mnu=0.06 because normal hierarchy has a physical minimum ~0.058 eV and the derivative low point (0.04 eV) falls below it. `computeNuMasses(normal=False)` now returns `mSum/3` per species (was inverted hierarchy).
+
+**mnu060 LSST Fisher regenerated** (job 1401161, 14.3 min on 64 CPUs). R comparison:
+
+| Prior | Dataset | R (mν=0.1001) | R (mν=0.06) | Δ |
+|---|---|---|---|---|
+| CAMB_afix | 3×2pt | 2.37 | 2.25 | −0.12 |
+| chain_afix | 3×2pt | 1.42 | 1.43 | +0.01 |
+| chain_Alens_marg | 3×2pt | 1.52 | 1.52 | 0.00 |
+| CAMB_afix | 6×2pt | 1.70 | 1.70 | 0.00 |
+| chain_afix | 6×2pt | 1.15 | 1.16 | +0.01 |
+| chain_Alens_marg | 6×2pt | 1.20 | 1.22 | +0.02 |
+
+**Conclusion**: mnu_fid mismatch contributes ≤ 0.12 to R — negligible. The 30%+ CAMB↔chain shift is real and dominated by genuine information content differences (foreground modeling, τ from EE_sroll2).
 
 ### Reproduction commands
 ```bash
@@ -165,14 +178,16 @@ python scripts/fig7_from_chains.py
 
 # Step 2b (regenerate LSST cache at mnu_fid=0.06; heavier). Two paths:
 #
-# SLURM batch (preferred, ~hours on 64 CPU): writes to scratch, copies
-# the gs/gks Fisher files back into the repo output/ tree on success.
+# SLURM batch (~15 min on 64 CPU): writes to scratch.
 sbatch scripts/sbatch_lsst_fisher_mnu060.sh
 
-# Or debug node (same machinery, caller runs the shell directly):
+# NOTE: compute/debug nodes cannot write $HOME. After the job finishes,
+# manually publish the caches from the login node:
+cp /scratch/jiaqu/lassi_mnu060/output/fisher/lsst_kgs_nBins10_nL50_magbias_outliers0.1_mnu060_fisherdata_*.txt \
+   /home/jiaqu/LaSSI/output/fisher/
+
+# Or debug node path (same machinery):
 #   srun -n 1 -u bash scripts/run_driver_mnu060.sh
-#   # then manually copy the caches back:
-#   cp /scratch/jiaqu/lassi_mnu060/output/fisher/lsst_kgs_nBins10_nL50_magbias_outliers0.1_mnu060_fisherdata_*.txt output/fisher/
 
 # Step 2c: rerun the bar plot with the new cache.
 LSST_FISHER_SUFFIX=mnu060 python scripts/fig7_from_chains.py
