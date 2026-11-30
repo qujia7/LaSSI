@@ -7,13 +7,20 @@ import matplotlib.pyplot as plt
 import os
 import scipy
 from scipy import special, optimize, integrate, stats
-from scipy.interpolate import UnivariateSpline, RectBivariateSpline, interp1d, interp2d, BarycentricInterpolator
+from scipy.interpolate import UnivariateSpline, RectBivariateSpline, interp1d, BarycentricInterpolator
 from time import time
 import matplotlib.gridspec as gridspec
 import matplotlib.ticker as ticker
 from matplotlib.colors import LogNorm
 import matplotlib.colors as mc
-from matplotlib.mlab import bivariate_normal
+def bivariate_normal(X, Y, sigmax=1.0, sigmay=1.0, mux=0.0, muy=0.0, sigmaxy=0.0):
+   """Bivariate Gaussian distribution (replaces deprecated matplotlib.mlab.bivariate_normal)."""
+   Xmu = X - mux
+   Ymu = Y - muy
+   rho = sigmaxy / (sigmax * sigmay)
+   z = Xmu**2 / sigmax**2 + Ymu**2 / sigmay**2 - 2 * rho * Xmu * Ymu / (sigmax * sigmay)
+   denom = 2 * np.pi * sigmax * sigmay * np.sqrt(1 - rho**2)
+   return np.exp(-z / (2 * (1 - rho**2))) / denom
 import colorsys
 from timeit import timeit
 from time import time
@@ -58,7 +65,7 @@ from matplotlib import rc
 rc('font',**{'size':'22','family':'serif','serif':['CMU serif']})
 rc('mathtext', **{'fontset':'cm'})
 rc('text', usetex=True)
-rc('text.latex', preamble=r'\usepackage{amsmath}, \usepackage{amssymb}')
+rc('text.latex', preamble=r'\usepackage{amsmath}' '\n' r'\usepackage{amssymb}')
 #rc('font', size=20)
 rc('legend',**{'fontsize':'18'})
 

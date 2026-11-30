@@ -1,9 +1,11 @@
+import importlib
+
 import universe
-reload(universe)
+importlib.reload(universe)
 from universe import *
 
 import projection_kernel
-reload(projection_kernel)
+importlib.reload(projection_kernel)
 from projection_kernel import *
 
 

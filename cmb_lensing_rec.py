@@ -1904,7 +1904,7 @@ class CMBLensRec(object):
             elif m==8:
                f = lambda l: self.f_TT_multipole8_interp(L,l)
             Finterp = np.array(list(map(f, ell)))
-            ax.loglog(ell, np.abs(Finterp), c=plt.cm.winter(iL*1./len(Ell)), label=r'$L=$'+str(np.int(L)))
+            ax.loglog(ell, np.abs(Finterp), c=plt.cm.winter(iL*1./len(Ell)), label=r'$L=$'+str(int(L)))
             #
             # theory multipole, to first order in L/l
             f = lambda l: self.f_TT_multipole_squeezed(L,l,m)

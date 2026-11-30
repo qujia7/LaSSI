@@ -1,0 +1,13 @@
+# Known-good versions (Python 3.11.5). numpy 2.x is untested; keep numpy < 2.
+numpy==1.26.4
+scipy==1.15.2
+matplotlib==3.10.1
+astropy==6.1.7
+pathos==0.3.3
+vegas==6.4.1
+Cython
+classylss==0.3.1
+
+# Only needed for the chain-based scripts in scripts/
+# getdist==1.7.7
+# camb==1.6.4

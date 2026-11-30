@@ -18,7 +18,7 @@ f = lambda z: z**2 * np.exp(-(z/z0)**alpha) * (z>=zMin) * (z<=zMax)
 lenses = f(z)
 lenses /= integrate.quad(f, zMin, zMax, epsabs=0., epsrel=1.e-3)[0]
 lenses *= ngal
-print "lenses: ngal=", np.trapz(lenses, z), "arcmin^-2"
+print("lenses: ngal=", np.trapz(lenses, z), "arcmin^-2")
 plt.plot(z, lenses, label=r'lenses, $n_\text{gal}=48$arcmin$^{-2}$')
 #
 # source sample
@@ -31,8 +31,8 @@ f = lambda z: z**2 * np.exp(-(z/z0)**alpha) * (z>=zMin) * (z<=zMax)
 sources = f(z)
 sources /= integrate.quad(f, zMin, zMax, epsabs=0., epsrel=1.e-3)[0]
 sources *= ngal
-print "sources: ngal=", np.trapz(sources, z), "arcmin^-2"
-print "source within lens redshift range: ngal", np.trapz(sources*(z>=0.2)*(z<=1.2), z), "arcmin^-2"
+print("sources: ngal=", np.trapz(sources, z), "arcmin^-2")
+print("source within lens redshift range: ngal", np.trapz(sources*(z>=0.2)*(z<=1.2), z), "arcmin^-2")
 plt.plot(z, sources, label=r'sources, $n_\text{gal}=27$arcmin$^{-2}$')
 #
 plt.legend(fontsize=18)

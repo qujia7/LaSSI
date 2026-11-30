@@ -53,7 +53,7 @@ class CMB(object):
       # interpolate the frequency dependencies, for speed
       
       self.pathFreqDpdces = "./input/cmb/freq_dpdces.txt"
-      if True:#not os.path.exists(self.pathFreqDpdces):
+      if not os.path.exists(self.pathFreqDpdces):
          self.saveFreqDpdce()
       self.loadFreqDpdce()
 

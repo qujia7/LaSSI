@@ -1,13 +1,15 @@
+import importlib
+
 import cmb
-reload(cmb)
+importlib.reload(cmb)
 from cmb import *
 
 import cmb_lensing_rec
-reload(cmb_lensing_rec)
+importlib.reload(cmb_lensing_rec)
 from cmb_lensing_rec import *
 
 import fisher_lsst
-reload(fisher_lsst)
+importlib.reload(fisher_lsst)
 from fisher_lsst import *
 
 ##################################################################################
@@ -52,7 +54,7 @@ fNk = cmbLensRec.fN_k_mv
 # Fisher calculation
 
 import fisher_lsst
-reload(fisher_lsst)
+importlib.reload(fisher_lsst)
 from fisher_lsst import *
 
 fsky = 0.35 # 0.4
@@ -198,7 +200,7 @@ plt.show()
 ##################################################################################
 # Jointly fit for LCDM + neutrinos
 
-I = cosmoPar.ILCDMMnu + range(cosmoPar.nPar,nPar)
+I = list(cosmoPar.ILCDMMnu) + list(range(cosmoPar.nPar,nPar))
 s2 = np.zeros((nStep, len(cosmoPar.ILCDMMnu)))
 for iStep in range(nStep):
    par2 = par[iStep].extractParams(I, marg=False)
@@ -234,7 +236,7 @@ plt.show()
 ##################################################################################
 # Jointly fit for LCDM + w0, wa
 
-I = cosmoPar.ILCDMW0Wa + range(cosmoPar.nPar,nPar)
+I = list(cosmoPar.ILCDMW0Wa) + list(range(cosmoPar.nPar,nPar))
 s2 = np.zeros((nStep, len(cosmoPar.ILCDMW0Wa)))
 for iStep in range(nStep):
    par2 = par[iStep].extractParams(I, marg=False)
@@ -270,7 +272,7 @@ plt.show()
 ##################################################################################
 # Jointly fit for LCDM + curvature
 
-I = cosmoPar.ILCDMCurv + range(cosmoPar.nPar,nPar)
+I = list(cosmoPar.ILCDMCurv) + list(range(cosmoPar.nPar,nPar))
 s2 = np.zeros((nStep, len(cosmoPar.ILCDMCurv)))
 for iStep in range(nStep):
    par2 = par[iStep].extractParams(I, marg=False)

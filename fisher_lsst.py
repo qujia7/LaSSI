@@ -4952,7 +4952,7 @@ class FisherLsst(object):
       newPar.fisher += fisherData
 
       # Fix the unwanted cosmological parameters 
-      I = ICosmoPar + range(self.cosmoPar.nPar, self.fullPar.nPar)
+      I = list(ICosmoPar) + list(range(self.cosmoPar.nPar, self.fullPar.nPar))
       parFull = newPar.extractParams(I, marg=False)
       # get the marginalized uncertainties
       #tStart = time()
@@ -5014,7 +5014,7 @@ class FisherLsst(object):
       newParData.fisher += newParPrior.fisher
 
       # Fix the unwanted cosmological parameters 
-      I = ICosmoPar + range(self.cosmoPar.nPar, newParData.nPar)
+      I = list(ICosmoPar) + list(range(self.cosmoPar.nPar, newParData.nPar))
       parFull = newParData.extractParams(I, marg=False)
       # get the marginalized uncertainties
       #tStart = time()
@@ -6274,7 +6274,7 @@ class FisherLsst(object):
          par.fisher = fishers[iFisher,:,:]
 
          # Fix the unwanted cosmological parameters 
-         I = ICosmoPar + range(self.cosmoPar.nPar, self.fullPar.nPar)
+         I = list(ICosmoPar) + list(range(self.cosmoPar.nPar, self.fullPar.nPar))
          par = par.extractParams(I, marg=False)
          
          # Marginalize over the nuisance parameters

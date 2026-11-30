@@ -1,13 +1,15 @@
+import importlib
+
 import cmb
-reload(cmb)
+importlib.reload(cmb)
 from cmb import *
 
 import cmb_lensing_rec
-reload(cmb_lensing_rec)
+importlib.reload(cmb_lensing_rec)
 from cmb_lensing_rec import *
 
 import fisher_lsst
-reload(fisher_lsst)
+importlib.reload(fisher_lsst)
 from fisher_lsst import *
 
 ##################################################################################
@@ -74,7 +76,7 @@ fNk = cmbLensRec.fN_k_mv
 # Fisher calculation
 
 import fisher_lsst
-reload(fisher_lsst)
+importlib.reload(fisher_lsst)
 from fisher_lsst import *
 
 fsky = 0.35 # 0.4
